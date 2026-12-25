@@ -42,7 +42,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | The maths itself | **Proven** | Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors |
 | Does not break the CPU | **123 / 123** | riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL |
 | Size on a real 55 nm process | **0.011 mm²** | AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); synthesis estimate, before layout |
-| Official RISC-V compliance | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
+| RISC-V architecture tests | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
 | TensorFlow Lite Micro | **6.6× faster** | int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation |
 | Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
