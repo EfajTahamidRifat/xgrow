@@ -88,6 +88,8 @@ All speed figures are from cycle-accurate simulation; sizes are layout or synthe
 2. **Read the datasheet.** Full results, integration guide and the trust pack: ownership, support and escrow.
 3. **Start a pilot.** Integrate it with your core and run your own models, with direct engineering support.
 
+Every licence includes **12 months of free updates**: new versions, fixes and test improvements, from the day you buy.
+
 To begin, email **[efajtahamid@gmail.com](mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request)**.
 
 ## Benchmark your model on AIDOT16
