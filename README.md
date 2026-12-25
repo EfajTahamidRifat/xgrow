@@ -40,7 +40,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Check | Result | How |
 | :--- | :--- | :--- |
 | The maths itself | **Proven** | Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors |
-| Does not break the CPU | **109 / 109** | riscv-tests, AIDOT tests and 40 random stress programs on CVA6 RTL |
+| Does not break the CPU | **123 / 123** | riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL |
 | Official RISC-V compliance | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
 | Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
@@ -48,6 +48,9 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Real speech model | **90.9 %** | 12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit |
 | Next version, unit alone | **15.3 of 16** | Multiply-adds per cycle while busy, with local scratchpads, in Verilator |
 | Next version, inside CVA6 | **5.3× faster** | INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation |
+| Matrix-matrix, inside CVA6 | **5.2× faster** | INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation |
+| Next version, formal check | **No failure** | Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof) |
+| 32-bit cores too | **39× faster** | AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector vs plain C, 20,064 results exact, also under heavy random interrupts; RTL simulation |
 
 <sub>None of these figures is measured on silicon yet.</sub>
 

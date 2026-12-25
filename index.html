@@ -176,7 +176,8 @@
         <thead><tr><th>Check</th><th>Result</th><th>How</th></tr></thead>
         <tbody>
           <tr><td>The maths itself</td><td class="v">Proven</td><td class="how">Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors</td></tr>
-          <tr><td>Does not break the CPU</td><td class="v">109 / 109</td><td class="how">riscv-tests, AIDOT tests and 40 random stress programs on CVA6 RTL</td></tr>
+          <tr><td>32-bit cores too</td><td class="v">39× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector vs plain C, 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
+          <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
           <tr><td>Official RISC‑V compliance</td><td class="v">64 / 64</td><td class="how">riscv-arch-test rv64i_m, signatures compared with the Spike reference</td></tr>
           <tr><td>General CPU speed</td><td class="v">2.15 CoreMark/MHz</td><td class="how">Short CoreMark run on CVA6 RTL, checksums correct, not a certified score</td></tr>
           <tr><td>Standard INT8 models</td><td class="v">Supported</td><td class="how">INT8 × INT8 kernels on the same unit, exact against a plain reference</td></tr>
@@ -184,6 +185,8 @@
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit</td></tr>
           <tr><td>Next version, unit alone</td><td class="v">15.3 of 16</td><td class="how">Multiply-adds per cycle while busy, with local scratchpads, in Verilator</td></tr>
           <tr><td>Next version, inside CVA6</td><td class="v">5.3× faster</td><td class="how">INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation</td></tr>
+          <tr><td>Matrix-matrix, inside CVA6</td><td class="v">5.2× faster</td><td class="how">INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation</td></tr>
+          <tr><td>Next version, formal check</td><td class="v">No failure</td><td class="how">Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof)</td></tr>
         </tbody>
       </table>
     </div>
@@ -194,7 +197,7 @@
       <h2>Where it is going</h2>
       <p class="intro">The AIDOT series grows one step at a time, and each version builds on the one before. AIDOT16 v1.0 is the one available today.</p>
       <ol class="track">
-        <li class="done"><div class="ver">v1.0</div><div class="state now">Available</div><p>The AIDOT16 instruction on a 64‑bit RISC‑V core, with C kit and test suite.</p></li>
+        <li class="done"><div class="ver">v1.0</div><div class="state now">Available</div><p>The AIDOT16 instruction on a 64‑bit RISC‑V core, with C kit and test suite. AIDOT8 for 32‑bit cores runs on the CV32E40X.</p></li>
         <li><div class="ver">v1.1</div><div class="state">In development</div><p>Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle. Now running inside CVA6 in simulation.</p></li>
         <li><div class="ver">v2</div><div class="state">Planned</div><p>A configurable matrix engine with INT8, INT16 and mixed precision.</p></li>
         <li><div class="ver">v3</div><div class="state">Planned</div><p>A complete AI subsystem: control core, scheduler, dataflow controller and memory hierarchy.</p></li>
