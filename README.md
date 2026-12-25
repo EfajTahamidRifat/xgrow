@@ -55,6 +55,22 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 
 <sub>None of these figures is measured on silicon yet.</sub>
 
+## Latest progress
+
+Works with your core today: AIDOT plugs in through the standard CORE-V eXtension Interface, with no change to the CPU
+pipeline. It runs on the 64-bit CVA6 and on the unmodified 32-bit CV32E40X.
+
+| Date | Update |
+|---|---|
+| 25 Dec 2026 | First size estimate on a real 55 nm process: about 0.011 mm² for the AIDOT16 unit (synthesis, before layout) |
+| 25 Dec 2026 | AIDOT8 runs on the unmodified OpenHW CV32E40X: INT4 matrix-vector about 39× faster than plain C, exact even under heavy random interrupts |
+| 25 Dec 2026 | Next version runs inside CVA6 with scratchpads and DMA: 5.3× (matrix-vector) and 5.2× (matrix-matrix) faster than v1.0 |
+| 25 Dec 2026 | Full CPU test set passes 123 of 123; new formal checks of the next version's engine and DMA (one bug found and fixed) |
+| 25 Dec 2026 | A 12-word speech model runs at 90.9% accuracy, bit-exact; the whole test kit reruns with one command on a clean machine |
+| 24 Dec 2026 | AIDOT16 v1.0 released: RTL, C kit with ready AI kernels, formal proof, datasheet |
+
+All speed figures are from cycle-accurate simulation; sizes are layout or synthesis estimates.
+
 ## Roadmap
 
 | Version | Status | What it adds |
