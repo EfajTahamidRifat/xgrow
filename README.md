@@ -65,6 +65,14 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 
 To begin, email **[efajtahamid@gmail.com](mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request)**.
 
+## Benchmark your model on AIDOT16
+
+Want to know how fast your own model would run? [Open a benchmark request](../../issues/new?template=benchmark.yml),
+describe your model's layers (shape only: no files, code or weights), and get back the cycles per inference and the
+multiply-adds per cycle from a cycle-accurate simulation of a 64-bit RISC-V core with AIDOT16.
+
+Every request is reviewed before it runs, so a reply can take a day or two. Only numbers are posted back.
+
 ## In this repository
 
 | Path | Contents |
@@ -72,6 +80,7 @@ To begin, email **[efajtahamid@gmail.com](mailto:efajtahamid@gmail.com?subject=A
 | [`index.html`](index.html) | The website, served at [efajtahamidrifat.github.io/xgrow](https://efajtahamidrifat.github.io/xgrow/) |
 | [`tools/`](tools/) | Support tools for AIDOT-based designs, added over time |
 | [`assets/`](assets/) | Images used by the website and this page |
+| [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) | The benchmark request form |
 
 ## Contact
 

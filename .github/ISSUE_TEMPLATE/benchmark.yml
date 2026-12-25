@@ -1,0 +1,41 @@
+name: Benchmark my model on AIDOT16
+description: Describe your model's layers and get its speed on a RISC-V core with AIDOT16 (cycle-accurate simulation).
+title: "Benchmark: "
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe your model's **shape** only: no files, no code, no weights. We run it with random weights of that
+        shape on a cycle-accurate simulation of a 64-bit RISC-V core with AIDOT16, and reply here with the cycles per
+        inference and the multiply-adds per cycle. Each request is reviewed first, so a reply can take a day or two.
+  - type: input
+    id: who
+    attributes:
+      label: Name or company
+      description: Optional. Helps us follow up if you want the datasheet.
+  - type: textarea
+    id: model
+    attributes:
+      label: Model
+      description: One line per item. Limits apply (up to 8 layers, up to 6 million multiply-adds).
+      render: text
+      value: |
+        input: 49x10x1
+        conv: 32 k3 s2 p1
+        conv: 64 k3 s2 p1
+        conv: 64 k3 s1 p1
+        fc: 12
+        weights: int4
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        **Format:** `input: HxWxC` once, then layers: `conv: OUT kK sS pP` (output channels, kernel size, stride,
+        padding) and `fc: OUT`. Optional `weights: int4` (default) or `weights: int8`.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Optional. Target clock, use case, questions.
