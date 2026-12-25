@@ -205,7 +205,7 @@
     </div>
     <div class="facts">
       <div><b>10×</b>fewer cycles per word, tiny language model</div>
-      <div><b>39×</b>on the 32‑bit CV32E40X</div>
+      <div><b>11×</b>vs the best plain code, 32‑bit CV32E40X</div>
       <div><b>0.011 mm²</b>unit size at 55 nm</div>
     </div>
   </div>
@@ -274,8 +274,8 @@
       <table>
         <thead><tr><th>Check</th><th>Result</th><th>How</th></tr></thead>
         <tbody>
-          <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
-          <tr><td>32-bit cores too</td><td class="v">39× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector vs plain C, 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
+          <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer (256 inputs, 64 outputs) vs TFLM's own reference loop, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
+          <tr><td>32-bit cores too</td><td class="v">11× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector 64×256 in 8,668 cycles vs 96,423 for the fastest plain code we could write (weights stored as int8, unrolled, -O3) and 340,549 (39×) for simple C; 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
           <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; bit-exact with the reference. On CVA6 RTL the next version needs 1.33 M cycles per clip (about 13 ms at 100 MHz), 1.7× faster than v1.0</td></tr>
           <tr><td>The maths itself</td><td class="v">Proven</td><td class="how">Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors</td></tr>
@@ -306,6 +306,7 @@
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-26">26 Dec 2026</time><p>Fairer comparison on the CV32E40X: AIDOT8 is 11× faster than the fastest plain code we could write (and 39× faster than simple C).</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>First speed and power estimate at 55 nm: about 350 MHz in the worst case, about 1 mW at 100 MHz, roughly 0.6 pJ per multiply-add (before layout).</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>The speech model now runs on the CVA6 hardware design: about 13 ms per one-second clip at 100 MHz with the next version, 1.7× faster than v1.0, every answer correct.</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>Standard TensorFlow Lite Micro int8 layers run on AIDOT with no model changes: same outputs, bit for bit, as the official TFLM kernel, and 6.6× faster on CVA6.</p></li>

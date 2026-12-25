@@ -53,7 +53,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Next version, inside CVA6 | **5.3× faster** | INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation |
 | Matrix-matrix, inside CVA6 | **5.2× faster** | INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation |
 | Next version, formal check | **No failure** | Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof) |
-| 32-bit cores too | **39× faster** | AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector vs plain C, 20,064 results exact, also under heavy random interrupts; RTL simulation |
+| 32-bit cores too | **11× faster** | AIDOT8 on the unmodified OpenHW CV32E40X: INT4 matrix-vector 64×256 in 8,668 cycles vs 96,423 for the fastest plain code we could write (int8 weights, unrolled) and 340,549 (39×) for simple C; exact, also under heavy interrupts; RTL simulation |
 
 <sub>None of these figures is measured on silicon yet.</sub>
 
