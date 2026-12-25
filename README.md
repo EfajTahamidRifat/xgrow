@@ -44,7 +44,10 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Official RISC-V compliance | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
 | Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
+| Repeatable by anyone | **All pass** | The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine |
+| Real speech model | **90.9 %** | 12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit |
 | Next version, unit alone | **15.3 of 16** | Multiply-adds per cycle while busy, with local scratchpads, in Verilator |
+| Next version, inside CVA6 | **5.3× faster** | INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation |
 
 <sub>None of these figures is measured on silicon yet.</sub>
 
@@ -53,7 +56,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Version | Status | What it adds |
 | :--- | :--- | :--- |
 | **AIDOT16 v1.0** | Available | The AIDOT16 instruction on a 64-bit RISC-V core, with C kit and test suite |
-| **v1.1** | In development | Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle |
+| **v1.1** | In development | Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle. Now running inside CVA6 in simulation |
 | **v2** | Planned | A configurable matrix engine with INT8, INT16 and mixed precision |
 | **v3** | Planned | A complete AI subsystem: control core, scheduler, dataflow controller and memory hierarchy |
 

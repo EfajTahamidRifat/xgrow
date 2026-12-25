@@ -180,7 +180,10 @@
           <tr><td>Official RISC‑V compliance</td><td class="v">64 / 64</td><td class="how">riscv-arch-test rv64i_m, signatures compared with the Spike reference</td></tr>
           <tr><td>General CPU speed</td><td class="v">2.15 CoreMark/MHz</td><td class="how">Short CoreMark run on CVA6 RTL, checksums correct, not a certified score</td></tr>
           <tr><td>Standard INT8 models</td><td class="v">Supported</td><td class="how">INT8 × INT8 kernels on the same unit, exact against a plain reference</td></tr>
+          <tr><td>Repeatable by anyone</td><td class="v">All pass</td><td class="how">The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine</td></tr>
+          <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit</td></tr>
           <tr><td>Next version, unit alone</td><td class="v">15.3 of 16</td><td class="how">Multiply-adds per cycle while busy, with local scratchpads, in Verilator</td></tr>
+          <tr><td>Next version, inside CVA6</td><td class="v">5.3× faster</td><td class="how">INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation</td></tr>
         </tbody>
       </table>
     </div>
@@ -192,7 +195,7 @@
       <p class="intro">The AIDOT series grows one step at a time, and each version builds on the one before. AIDOT16 v1.0 is the one available today.</p>
       <ol class="track">
         <li class="done"><div class="ver">v1.0</div><div class="state now">Available</div><p>The AIDOT16 instruction on a 64‑bit RISC‑V core, with C kit and test suite.</p></li>
-        <li><div class="ver">v1.1</div><div class="state">In development</div><p>Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle.</p></li>
+        <li><div class="ver">v1.1</div><div class="state">In development</div><p>Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle. Now running inside CVA6 in simulation.</p></li>
         <li><div class="ver">v2</div><div class="state">Planned</div><p>A configurable matrix engine with INT8, INT16 and mixed precision.</p></li>
         <li><div class="ver">v3</div><div class="state">Planned</div><p>A complete AI subsystem: control core, scheduler, dataflow controller and memory hierarchy.</p></li>
       </ol>
