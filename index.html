@@ -189,6 +189,7 @@
           <tr><td>Size on a real 55 nm process</td><td class="v">0.011 mm²</td><td class="how">AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); synthesis estimate, before layout</td></tr>
           <tr><td>Official RISC‑V compliance</td><td class="v">64 / 64</td><td class="how">riscv-arch-test rv64i_m, signatures compared with the Spike reference</td></tr>
           <tr><td>General CPU speed</td><td class="v">2.15 CoreMark/MHz</td><td class="how">Short CoreMark run on CVA6 RTL, checksums correct, not a certified score</td></tr>
+          <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
           <tr><td>Standard INT8 models</td><td class="v">Supported</td><td class="how">INT8 × INT8 kernels on the same unit, exact against a plain reference</td></tr>
           <tr><td>Repeatable by anyone</td><td class="v">All pass</td><td class="how">The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine</td></tr>
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit</td></tr>
@@ -206,6 +207,7 @@
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-25">25 Dec 2026</time><p>Standard TensorFlow Lite Micro int8 layers run on AIDOT with no model changes: same outputs, bit for bit, as the official TFLM kernel, and 6.6× faster on CVA6.</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>First size estimate on a real 55 nm process: about 0.011 mm² for the AIDOT16 unit (synthesis, before layout).</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>AIDOT8 runs on the unmodified OpenHW CV32E40X: INT4 matrix-vector about 39× faster than plain C, exact even under heavy random interrupts.</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>Next version runs inside CVA6 with scratchpads and DMA: 5.3× (matrix-vector) and 5.2× (matrix-matrix) faster than v1.0, same results.</p></li>

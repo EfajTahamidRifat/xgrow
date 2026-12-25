@@ -44,6 +44,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Size on a real 55 nm process | **0.011 mm²** | AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); synthesis estimate, before layout |
 | Official RISC-V compliance | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
+| TensorFlow Lite Micro | **6.6× faster** | int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation |
 | Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
 | Repeatable by anyone | **All pass** | The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine |
 | Real speech model | **90.9 %** | 12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit |
@@ -62,6 +63,7 @@ pipeline. It runs on the 64-bit CVA6 and on the unmodified 32-bit CV32E40X.
 
 | Date | Update |
 |---|---|
+| 25 Dec 2026 | Standard TensorFlow Lite Micro int8 layers run on AIDOT with no model changes: bit-exact with the official TFLM kernel, 6.6× faster on CVA6 |
 | 25 Dec 2026 | First size estimate on a real 55 nm process: about 0.011 mm² for the AIDOT16 unit (synthesis, before layout) |
 | 25 Dec 2026 | AIDOT8 runs on the unmodified OpenHW CV32E40X: INT4 matrix-vector about 39× faster than plain C, exact even under heavy random interrupts |
 | 25 Dec 2026 | Next version runs inside CVA6 with scratchpads and DMA: 5.3× (matrix-vector) and 5.2× (matrix-matrix) faster than v1.0 |
