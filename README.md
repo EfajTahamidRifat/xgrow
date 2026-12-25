@@ -45,6 +45,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Speed and power at 55 nm | **350 MHz / 1 mW** | Worst-case corner about 350 MHz, typical about 640 MHz; about 1 mW at 100 MHz while busy, about 0.6 pJ per multiply-add. OpenSTA, before layout |
 | RISC-V architecture tests | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
+| Runs on a real FPGA | **6 billion / 0 errors** | AIDOT16 unit on a Xilinx Artix-7 (Arty A7-35T) at 100 MHz vs an independent reference, random inputs every cycle: 5,972,688,896 results in 60 s, 0 mismatches. Unit test design, not a finished chip |
 | TensorFlow Lite Micro | **6.6× faster** | int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation |
 | Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
 | Repeatable by anyone | **All pass** | The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine |

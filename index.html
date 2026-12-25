@@ -214,10 +214,10 @@
     <div class="facts">
       <div><b>10×</b>fewer cycles per word, tiny language model</div>
       <div><b>11×</b>vs the best plain code, 32‑bit CV32E40X</div>
-      <div><b>0.011 mm²</b>unit size at 55 nm</div>
+      <div><b>6 billion</b>results checked on a real FPGA, 0 errors</div>
     </div>
   </div>
-  <div class="note">All figures from simulation or synthesis. Footage: Mixkit<button class="vidctl" id="vidctl" type="button" hidden>Pause video</button></div>
+  <div class="note">Figures from simulation, synthesis and an FPGA test. Footage: Mixkit<button class="vidctl" id="vidctl" type="button" hidden>Pause video</button></div>
 </div>
 
 <main>
@@ -278,10 +278,11 @@
   <section>
     <div class="wrap">
       <h2>What has been checked</h2>
-      <p class="intro">Every figure below comes from simulation or from a synthesis estimate. None is measured on silicon yet, and each one says how it was produced.</p>
+      <p class="intro">Most figures below come from simulation or synthesis estimates; one comes from a real FPGA. None is measured on a manufactured chip yet, and each one says how it was produced.</p>
       <table>
         <thead><tr><th>Check</th><th>Result</th><th>How</th></tr></thead>
         <tbody>
+          <tr><td>Runs on a real FPGA</td><td class="v">6 billion / 0 errors</td><td class="how">The AIDOT16 unit on a Xilinx Artix-7 FPGA (Digilent Arty A7-35T) at 100 MHz, checked against an independent reference on new random inputs every cycle: 5,972,688,896 results in 60 seconds, 0 mismatches. Unit test design, not a finished chip; built with open-source tools</td></tr>
           <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer (256 inputs, 64 outputs) vs TFLM's own reference loop, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
           <tr><td>32-bit cores too</td><td class="v">11× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector 64×256 in 8,668 cycles vs 96,423 for the fastest plain code we could write (weights stored as int8, unrolled, -O3) and 340,549 (39×) for simple C; 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
           <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
@@ -332,6 +333,7 @@
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-26">26 Dec 2026</time><p>First hardware test: the AIDOT16 unit runs on a real Xilinx Artix-7 FPGA at 100 MHz. About 6 billion random results checked in 60 seconds, 0 errors.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>Free, open-source AIDOT Model Checker: open a TensorFlow Lite model in your browser and see which layers AIDOT speeds up.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>Fairer comparison on the CV32E40X: AIDOT8 is 11× faster than the fastest plain code we could write (and 39× faster than simple C).</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>First speed and power estimate at 55 nm: about 350 MHz in the worst case, about 1 mW at 100 MHz, roughly 0.6 pJ per multiply-add (before layout).</p></li>
@@ -344,7 +346,7 @@
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>A 12-word speech model runs at 90.9% accuracy, bit-exact with its reference; the whole test kit reruns with one command on a clean machine.</p></li>
         <li><time datetime="2026-12-24">24 Dec 2026</time><p>AIDOT16 v1.0 released: RTL, C kit with ready AI kernels, formal proof, datasheet.</p></li>
       </ul>
-      <p class="intro" style="margin-top:14px">All speed figures are from cycle-accurate simulation; sizes are layout or synthesis estimates. Nothing is measured on silicon yet.</p>
+      <p class="intro" style="margin-top:14px">Speed figures are from cycle-accurate simulation and sizes from synthesis estimates. The FPGA test runs the AIDOT16 unit on real hardware; nothing is measured on a manufactured chip yet.</p>
     </div>
   </section>
 
