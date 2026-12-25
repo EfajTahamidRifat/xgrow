@@ -283,7 +283,7 @@
         <thead><tr><th>Check</th><th>Result</th><th>How</th></tr></thead>
         <tbody>
           <tr><td>Runs on a real FPGA</td><td class="v">6 billion / 0 errors</td><td class="how">The AIDOT16 unit on a Xilinx Artix-7 FPGA (Digilent Arty A7-35T) at 100 MHz, checked against an independent reference on new random inputs every cycle: 5,972,688,896 results in 60 seconds, 0 mismatches. Unit test design, not a finished chip; built with open-source tools</td></tr>
-          <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer (256 inputs, 64 outputs) vs TFLM's own reference loop, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
+          <tr><td>TensorFlow Lite Micro</td><td class="v">3.7× to 6.6×</td><td class="how">Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes, vs TFLM's own reference loops on CVA6 RTL: fully-connected (256 inputs, 64 outputs) 6.6×, convolution (8×8×16, 3×3, 16 outputs) 3.7×</td></tr>
           <tr><td>32-bit cores too</td><td class="v">11× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector 64×256 in 8,668 cycles vs 96,423 for the fastest plain code we could write (weights stored as int8, unrolled, -O3) and 340,549 (39×) for simple C; 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
           <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; bit-exact with the reference. On CVA6 RTL the next version needs 1.33 M cycles per clip (about 13 ms at 100 MHz), 1.7× faster than v1.0</td></tr>
@@ -333,6 +333,7 @@
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-26">26 Dec 2026</time><p>TensorFlow Lite Micro convolution layers now run on AIDOT too: same outputs as the official kernel, bit for bit, and 3.7× faster on CVA6.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>First hardware test: the AIDOT16 unit runs on a real Xilinx Artix-7 FPGA at 100 MHz. About 6 billion random results checked in 60 seconds, 0 errors.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>Free, open-source AIDOT Model Checker: open a TensorFlow Lite model in your browser and see which layers AIDOT speeds up.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>Fairer comparison on the CV32E40X: AIDOT8 is 11× faster than the fastest plain code we could write (and 39× faster than simple C).</p></li>
