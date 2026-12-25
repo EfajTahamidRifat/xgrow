@@ -1,13 +1,81 @@
-# Xgrow
+<p align="center">
+  <a href="https://efajtahamidrifat.github.io/xgrow/"><img src="assets/banner.svg" alt="Xgrow: sixteen multiply-adds in one RISC-V instruction" width="100%"></a>
+</p>
 
-Xgrow builds the **AIDOT series**: AI instructions for RISC-V processors, licensed as IP.
+<p align="center">
+  <a href="https://efajtahamidrifat.github.io/xgrow/"><b>Website</b></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request"><b>Request the datasheet</b></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="#roadmap"><b>Roadmap</b></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="tools/"><b>Tools</b></a>
+</p>
 
-- **Website:** https://efajtahamidrifat.github.io/xgrow/ (results, roadmap, how to evaluate)
-- **AIDOT16 v1.0:** sixteen INT4 x INT8 multiply-adds in one RISC-V instruction; standard INT8 models supported
-- **Roadmap:** v1.1 scratchpads + DMA, v2 configurable matrix engine, v3 full AI subsystem
-- **Tools:** support tools are published in [`tools/`](tools/)
+<br>
 
-This repository holds only the public website and support tools. The hardware design is private and available
-for evaluation under a mutual NDA. Contact: efajtahamid@gmail.com
+Xgrow builds the **AIDOT series**: small AI units that plug into RISC-V processors and are licensed as IP.
 
-All performance figures are from simulation. © 2026 Dewan Efaj Tahamid Rifat.
+**AIDOT16** is the first. It multiplies 4-bit weights by 8-bit activations, sixteen at a time, in a single
+RISC-V instruction, so on-device AI runs in far fewer cycles. Standard INT8 models run on it too.
+It comes with RTL, a C kit, a test suite and an integration guide.
+
+> [!NOTE]
+> This repository holds the public website and support tools only. The hardware design is private and is
+> available for evaluation under a mutual NDA. All performance figures are from simulation.
+
+<br>
+
+## The headline result
+
+<table>
+  <tr>
+    <td width="30%" align="center"><h1>10×</h1></td>
+    <td>A tiny language model writes <b>the same words</b> on a 64-bit RISC-V core with AIDOT16, in <b>at least ten times fewer cycles per word</b> than the plain C version needs.<br><br><sub>Cycle-accurate RTL simulation of the CVA6 core, stories15M model with 4-bit weights. Every output token matched the plain C reference.</sub></td>
+  </tr>
+</table>
+
+## What has been checked
+
+| Check | Result | How |
+| :--- | :--- | :--- |
+| The maths itself | **Proven** | Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors |
+| Does not break the CPU | **109 / 109** | riscv-tests, AIDOT tests and 40 random stress programs on CVA6 RTL |
+| Official RISC-V compliance | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
+| General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
+| Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
+| Next version, unit alone | **15.3 of 16** | Multiply-adds per cycle while busy, with local scratchpads, in Verilator |
+
+<sub>None of these figures is measured on silicon yet.</sub>
+
+## Roadmap
+
+| Version | Status | What it adds |
+| :--- | :--- | :--- |
+| **AIDOT16 v1.0** | Available | The AIDOT16 instruction on a 64-bit RISC-V core, with C kit and test suite |
+| **v1.1** | In development | Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle |
+| **v2** | Planned | A configurable matrix engine with INT8, INT16 and mixed precision |
+| **v3** | Planned | A complete AI subsystem: control core, scheduler, dataflow controller and memory hierarchy |
+
+## How to evaluate it
+
+1. **Sign a mutual NDA.** A standard mutual NDA, signed electronically.
+2. **Read the datasheet.** Full results, integration guide and the trust pack: ownership, support and escrow.
+3. **Start a pilot.** Integrate it with your core and run your own models, with direct engineering support.
+
+To begin, email **[efajtahamid@gmail.com](mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request)**.
+
+## In this repository
+
+| Path | Contents |
+| :--- | :--- |
+| [`index.html`](index.html) | The website, served at [efajtahamidrifat.github.io/xgrow](https://efajtahamidrifat.github.io/xgrow/) |
+| [`tools/`](tools/) | Support tools for AIDOT-based designs, added over time |
+| [`assets/`](assets/) | Images used by the website and this page |
+
+## Contact
+
+**Dewan Efaj Tahamid Rifat**, designer of the AIDOT series
+Email [efajtahamid@gmail.com](mailto:efajtahamid@gmail.com) &nbsp;|&nbsp; X [@et_rifat](https://x.com/et_rifat)
+
+<sub>© 2026 Dewan Efaj Tahamid Rifat. All rights reserved. The website and texts in this repository may be linked to and quoted with credit.</sub>
