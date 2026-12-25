@@ -91,6 +91,10 @@ All speed figures are from cycle-accurate simulation; sizes are layout or synthe
 
 To begin, email **[efajtahamid@gmail.com](mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request)**.
 
+## Check your model, free
+
+The open-source [AIDOT Model Checker](https://efajtahamidrifat.github.io/aidot-model-checker/) ([source](https://github.com/EfajTahamidRifat/aidot-model-checker)) reads a TensorFlow Lite model in your browser and shows which layers AIDOT speeds up, with a rough estimate. Nothing is uploaded.
+
 ## Benchmark your model on AIDOT16
 
 Want to know how fast your own model would run? [Open a benchmark request](../../issues/new?template=benchmark.yml),

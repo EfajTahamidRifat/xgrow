@@ -94,6 +94,12 @@
   .count b { color: var(--ink); font-weight: 700; }
   figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); }
 
+  .tool { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: start; }
+  .btn.plain.dark { color: var(--ink); }
+  .btn.plain.dark:hover { background: var(--ink); color: var(--paper); }
+  ul.toolfacts { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  ul.toolfacts li { padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: 17px; }
+  ul.toolfacts b { display: block; color: var(--ink); font-size: 19px; }
   /* plain-English explainers */
   .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
   .why p { margin: 0; color: var(--muted); font-size: 17px; }
@@ -156,6 +162,7 @@
     .explain { grid-template-columns: 1fr; gap: 40px; }
     figure.mac { position: static; }
     .why { grid-template-columns: 1fr; gap: 28px; }
+    .tool { grid-template-columns: 1fr; gap: 36px; }
     dl.terms { grid-template-columns: 1fr; }
     dl.terms dt { border-bottom: 0; padding-bottom: 0; }
     .claim { grid-template-columns: 1fr; gap: 16px; }
@@ -193,6 +200,7 @@
     <nav aria-label="Sections">
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#results">Results</a>
+      <a class="opt" href="#checker">Check your model</a>
       <a href="#evaluate">Evaluate</a>
     </nav>
   </header>
@@ -301,11 +309,30 @@
     </div>
   </section>
 
+  <section id="checker">
+    <div class="wrap tool">
+      <div>
+        <h2>Check your own model, free</h2>
+        <p class="intro">Open a TensorFlow Lite model in the AIDOT Model Checker. It lists every layer, counts its multiply‑adds and shows which ones AIDOT speeds up, with a rough estimate of the gain. Your file stays in your browser; nothing is uploaded.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://efajtahamidrifat.github.io/aidot-model-checker/">Open the Model Checker</a>
+          <a class="btn plain dark" href="https://github.com/EfajTahamidRifat/aidot-model-checker">Source code (Apache 2.0)</a>
+        </div>
+      </div>
+      <ul class="toolfacts">
+        <li><b>Runs in your browser</b>Your model file is never uploaded.</li>
+        <li><b>Layer by layer</b>Multiply‑adds, share of the total and AIDOT status for each layer.</li>
+        <li><b>Open source</b>Free to use, read and change.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="progress">
     <div class="wrap">
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-26">26 Dec 2026</time><p>Free, open-source AIDOT Model Checker: open a TensorFlow Lite model in your browser and see which layers AIDOT speeds up.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>Fairer comparison on the CV32E40X: AIDOT8 is 11× faster than the fastest plain code we could write (and 39× faster than simple C).</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>First speed and power estimate at 55 nm: about 350 MHz in the worst case, about 1 mW at 100 MHz, roughly 0.6 pJ per multiply-add (before layout).</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>The speech model now runs on the CVA6 hardware design: about 13 ms per one-second clip at 100 MHz with the next version, 1.7× faster than v1.0, every answer correct.</p></li>
