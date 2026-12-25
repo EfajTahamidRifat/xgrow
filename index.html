@@ -277,7 +277,7 @@
           <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
           <tr><td>32-bit cores too</td><td class="v">39× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector vs plain C, 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
           <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
-          <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit</td></tr>
+          <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; bit-exact with the reference. On CVA6 RTL the next version needs 1.33 M cycles per clip (about 13 ms at 100 MHz), 1.7× faster than v1.0</td></tr>
           <tr><td>The maths itself</td><td class="v">Proven</td><td class="how">Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors</td></tr>
           <tr><td>Size on a real 55 nm process</td><td class="v">0.011 mm²</td><td class="how">AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); synthesis estimate, before layout</td></tr>
         </tbody>
@@ -305,6 +305,7 @@
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-25">25 Dec 2026</time><p>The speech model now runs on the CVA6 hardware design: about 13 ms per one-second clip at 100 MHz with the next version, 1.7× faster than v1.0, every answer correct.</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>Standard TensorFlow Lite Micro int8 layers run on AIDOT with no model changes: same outputs, bit for bit, as the official TFLM kernel, and 6.6× faster on CVA6.</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>First size estimate on a real 55 nm process: about 0.011 mm² for the AIDOT16 unit (synthesis, before layout).</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>AIDOT8 runs on the unmodified OpenHW CV32E40X: INT4 matrix-vector about 39× faster than plain C, exact even under heavy random interrupts.</p></li>
