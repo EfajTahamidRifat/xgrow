@@ -10,14 +10,16 @@
   :root {
     --paper: #EEF1EC;      /* datasheet stock, cool grey-green */
     --ink: #17201D;        /* deep green-grey ink */
-    --muted: #55615C;      /* secondary text */
-    --rule: #C3CCC5;       /* hairlines */
+    --muted: #55615C;
+    --rule: #C3CCC5;
     --oxide: #4B2FD6;      /* gate-oxide violet: the one accent */
-    --metal: #C9A54B;      /* metal layer gold: lit MAC cells only */
+    --metal: #C9A54B;      /* metal-layer gold: lit MAC cells only */
+    --night: #0E1513;      /* hero ground under the video */
     --wide: "Archivo Variable", "Archivo", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0; background: var(--paper); color: var(--ink);
     font-family: var(--wide); font-size: 18px; line-height: 1.55;
@@ -27,142 +29,231 @@
   :focus-visible { outline: 3px solid var(--oxide); outline-offset: 3px; }
   .wrap { max-width: 1180px; margin: 0 auto; padding-inline: 28px; }
 
-  /* top bar */
-  .bar { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; border-bottom: 1px solid var(--rule); }
+  /* ---------- hero: full-bleed microscope footage ---------- */
+  .stage { position: relative; min-height: 100svh; color: var(--paper); background: var(--night); overflow: hidden; isolation: isolate; display: flex; flex-direction: column; }
+  .stage video, .stage .tint { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .stage video { object-fit: cover; z-index: -2; filter: saturate(.55) contrast(1.08) brightness(.8); }
+  .stage .tint {
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(14,21,19,.94) 0%, rgba(14,21,19,.82) 38%, rgba(14,21,19,.35) 72%, rgba(14,21,19,.55) 100%),
+      linear-gradient(0deg, rgba(14,21,19,.95) 0%, rgba(14,21,19,0) 35%),
+      linear-gradient(120deg, rgba(75,47,214,.28), rgba(75,47,214,0) 60%);
+  }
+  .stage > .wrap { width: 100%; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding-block: 24px; }
   .mark { font-weight: 800; font-variation-settings: "wdth" 125; letter-spacing: -0.01em; text-decoration: none; font-size: 20px; }
-  .mark small { font-weight: 500; font-variation-settings: "wdth" 100; color: var(--muted); font-size: 15px; margin-left: 10px; }
-  .bar a.ask { font-size: 16px; font-weight: 600; text-underline-offset: 4px; }
-
-  /* hero */
-  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; padding-block: 88px 96px; }
+  .mark small { font-weight: 500; font-variation-settings: "wdth" 100; opacity: .7; font-size: 15px; margin-left: 10px; }
+  .bar nav { display: flex; gap: 28px; font-size: 16px; font-weight: 600; }
+  .bar nav a { text-decoration: none; opacity: .82; }
+  .bar nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+  .hero { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 40px 72px; }
   h1 {
-    margin: 0 0 28px; font-weight: 850; line-height: 0.98; letter-spacing: -0.02em;
-    font-variation-settings: "wdth" 125; font-size: clamp(44px, 6.2vw, 84px);
+    margin: 0 0 28px; font-weight: 850; line-height: .96; letter-spacing: -0.025em; max-width: 11.5em;
+    font-variation-settings: "wdth" 125; font-size: clamp(46px, 7vw, 104px);
   }
-  .lede { max-width: 34em; font-size: 20px; color: var(--ink); margin: 0 0 36px; }
+  .lede { max-width: 33em; font-size: 21px; margin: 0 0 38px; color: rgba(238,241,236,.88); }
   .actions { display: flex; flex-wrap: wrap; gap: 14px; }
-  .btn {
-    display: inline-block; padding: 14px 22px; font-weight: 650; font-size: 17px; text-decoration: none;
-    border: 2px solid var(--ink); border-radius: 2px;
-  }
+  .btn { display: inline-block; padding: 15px 24px; font-weight: 650; font-size: 17px; text-decoration: none; border: 2px solid currentColor; border-radius: 2px; }
   .btn.primary { background: var(--oxide); border-color: var(--oxide); color: #fff; }
   .btn.primary:hover { background: #3A22B8; border-color: #3A22B8; }
-  .btn.plain:hover { background: var(--ink); color: var(--paper); }
+  .stage .btn.plain:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 64px; padding-top: 22px; border-top: 1px solid rgba(238,241,236,.22); font-size: 16px; color: rgba(238,241,236,.78); }
+  .facts b { display: block; color: var(--paper); font-size: 30px; font-weight: 800; font-variation-settings: "wdth" 118; line-height: 1.1; }
+  .stage .note { position: absolute; right: 28px; bottom: 18px; font-size: 12px; color: rgba(238,241,236,.5); }
+  .vidctl { font: inherit; font-size: 13px; background: none; border: 1px solid rgba(238,241,236,.35); color: rgba(238,241,236,.75); padding: 4px 10px; border-radius: 2px; cursor: pointer; margin-left: 10px; }
 
-  /* the MAC figure */
-  figure.mac { margin: 0; }
+  /* ---------- sections ---------- */
+  section { padding: 96px 0; border-top: 1px solid var(--rule); }
+  section:first-of-type { border-top: 0; }
+  h2 { margin: 0 0 14px; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.04; font-weight: 820; font-variation-settings: "wdth" 120; letter-spacing: -0.015em; max-width: 18em; }
+  h3 { margin: 0 0 8px; font-size: 21px; line-height: 1.25; font-weight: 720; }
+  .intro { max-width: 40em; color: var(--muted); margin: 0 0 48px; font-size: 19px; }
+
+  /* how it works: explainer + live figure */
+  .explain { display: grid; grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: start; }
+  ol.walk { list-style: none; margin: 0; padding: 0; counter-reset: w; }
+  ol.walk li { counter-increment: w; display: grid; grid-template-columns: 52px 1fr; gap: 6px 14px; padding: 22px 0; border-top: 1px solid var(--rule); }
+  ol.walk li:last-child { border-bottom: 1px solid var(--rule); }
+  ol.walk li::before { content: counter(w); grid-row: span 2; font-weight: 850; font-variation-settings: "wdth" 125; font-size: 34px; line-height: 1; color: var(--oxide); }
+  ol.walk p { margin: 0; color: var(--muted); font-size: 17px; }
+
+  figure.mac { margin: 0; position: sticky; top: 28px; padding: 28px; background: #fff; border: 1px solid var(--rule); }
   .array { display: grid; grid-template-columns: 56px repeat(8, 1fr); gap: 6px; }
   .array .lbl { font-size: 13px; color: var(--muted); align-self: center; }
-  .cell {
-    aspect-ratio: 1; border: 1.5px solid var(--ink); display: grid; place-items: center;
-    font-size: 13px; font-weight: 600; background: transparent; transition: background-color .18s ease, color .18s ease;
-  }
+  .cell { aspect-ratio: 1; border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 13px; font-weight: 600; transition: background-color .18s ease; }
   .cell.on { background: var(--metal); }
   .acts .cell { border-style: dashed; border-color: var(--muted); color: var(--muted); }
   .scalar { margin-top: 26px; display: grid; grid-template-columns: 56px repeat(16, 1fr); gap: 3px; }
   .scalar .tick { height: 14px; border: 1px solid var(--muted); }
   .scalar .tick.on { background: var(--ink); border-color: var(--ink); }
   .figbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; flex-wrap: wrap; }
-  .figbar button {
-    font: inherit; font-weight: 650; font-size: 16px; padding: 10px 16px; border: 2px solid var(--ink);
-    background: transparent; color: var(--ink); cursor: pointer; border-radius: 2px;
-  }
+  .figbar button { font: inherit; font-weight: 650; font-size: 16px; padding: 10px 16px; border: 2px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; border-radius: 2px; }
   .figbar button:hover { background: var(--ink); color: var(--paper); }
   .count { font-size: 15px; color: var(--muted); }
   .count b { color: var(--ink); font-weight: 700; }
-  figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 40em; }
+  figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); }
 
-  /* sections */
-  section { padding: 80px 0; border-top: 1px solid var(--rule); }
-  h2 { margin: 0 0 12px; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.05; font-weight: 800; font-variation-settings: "wdth" 118; letter-spacing: -0.01em; }
-  .intro { max-width: 40em; color: var(--muted); margin: 0 0 40px; }
+  /* plain-English explainers */
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .why p { margin: 0; color: var(--muted); font-size: 17px; }
+  dl.terms { margin: 56px 0 0; display: grid; grid-template-columns: 13em 1fr; border-top: 2px solid var(--ink); }
+  dl.terms dt, dl.terms dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  dl.terms dt { font-weight: 700; }
+  dl.terms dd { color: var(--muted); font-size: 17px; }
 
   /* the big result */
-  .claim { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: end; }
-  .claim .n { font-size: clamp(96px, 15vw, 210px); line-height: .8; font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -0.04em; color: var(--oxide); }
-  .claim p { max-width: 32em; margin: 0 0 10px; font-size: 20px; }
+  .claim { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: end; }
+  .claim .n { font-size: clamp(110px, 16vw, 230px); line-height: .8; font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -0.045em; color: var(--oxide); }
+  .claim p { max-width: 32em; margin: 0 0 10px; font-size: 21px; }
   .claim .fine { font-size: 15px; color: var(--muted); }
 
-  /* datasheet table */
-  table { width: 100%; border-collapse: collapse; font-size: 17px; }
-  th, td { text-align: left; padding: 16px 12px 16px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  /* results ledger */
+  table { width: 100%; border-collapse: collapse; font-size: 17px; table-layout: fixed; }
+  table td:first-child, table th:first-child { width: 26%; }
+  table td.v, table th:nth-child(2) { width: 20%; }
+  @media (max-width: 900px) { table th:nth-child(3) { display: none; } table td:first-child, table th:first-child { width: 58%; } table td.v, table th:nth-child(2) { width: 42%; font-size: 19px; } }
+  th, td { text-align: left; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   th { font-weight: 600; color: var(--muted); font-size: 15px; border-bottom: 2px solid var(--ink); }
-  td.v { font-weight: 700; white-space: nowrap; }
+  td.v { font-weight: 800; white-space: nowrap; font-size: 22px; font-variation-settings: "wdth" 115; }
   td.how { color: var(--muted); font-size: 15px; }
+  details.more { margin-top: 8px; }
+  details.more summary { cursor: pointer; font-weight: 650; padding: 16px 0; list-style: none; text-decoration: underline; text-underline-offset: 5px; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more[open] summary { margin-bottom: 4px; }
+  details.more td.v { font-size: 18px; }
+
+  /* progress log: dated entries, newest first */
+  p.fits { font-size: 20px; max-width: 46em; margin: 0 0 28px; }
+  ul.log { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  ul.log li { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--rule); }
+  ul.log time { font-weight: 650; font-size: 15px; color: var(--muted); }
+  ul.log p { margin: 0; font-size: 17px; }
 
   /* roadmap & steps: real sequences, so numbered */
   ol.track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); }
   ol.track li { padding: 18px 20px 0 0; }
-  ol.track .ver { font-weight: 850; font-variation-settings: "wdth" 125; font-size: 30px; }
+  ol.track .ver { font-weight: 850; font-variation-settings: "wdth" 125; font-size: 32px; }
   ol.track .state { font-size: 14px; font-weight: 650; margin: 2px 0 10px; }
   ol.track .state.now { color: var(--oxide); }
   ol.track p { margin: 0; font-size: 16px; color: var(--muted); max-width: 20em; }
   ol.track li.done { border-top: 6px solid var(--oxide); margin-top: -4px; padding-top: 14px; }
 
-  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  ol.steps li { counter-increment: s; }
-  ol.steps li::before { content: counter(s); display: block; font-weight: 850; font-variation-settings: "wdth" 125; font-size: 44px; line-height: 1; color: var(--oxide); margin-bottom: 10px; }
-  ol.steps h3 { margin: 0 0 6px; font-size: 20px; }
-  ol.steps p { margin: 0; color: var(--muted); font-size: 16px; }
+  .close { background: var(--ink); color: var(--paper); border-top: 0; }
+  .close .intro { color: rgba(238,241,236,.72); }
+  ol.steps { margin: 0 0 56px; padding: 0; list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  ol.steps li { counter-increment: s; border-top: 1px solid rgba(238,241,236,.25); padding-top: 18px; }
+  ol.steps li::before { content: counter(s); display: block; font-weight: 850; font-variation-settings: "wdth" 125; font-size: 44px; line-height: 1; color: var(--metal); margin-bottom: 12px; }
+  ol.steps p { margin: 0; color: rgba(238,241,236,.72); font-size: 16px; }
+  .close .btn.plain:hover { background: var(--paper); color: var(--ink); }
 
-  /* progress log: dated entries, newest first */
-  ul.log { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  ul.log li { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  ul.log time { font-weight: 650; font-size: 15px; color: var(--muted); }
-  ul.log p { margin: 0; font-size: 17px; }
-  p.fits { font-size: 19px; max-width: 46em; margin: 0 0 8px; }
-  @media (max-width: 520px) { ul.log li { grid-template-columns: 1fr; gap: 2px; } }
-
-  footer { border-top: 2px solid var(--ink); padding: 40px 0 56px; font-size: 15px; color: var(--muted); }
-  footer .row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  footer strong { color: var(--ink); }
+  footer { background: var(--ink); color: rgba(238,241,236,.6); padding: 0 0 56px; font-size: 15px; }
+  footer .row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-top: 1px solid rgba(238,241,236,.18); padding-top: 32px; }
+  footer strong { color: var(--paper); }
 
   @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; gap: 48px; padding-block: 56px 64px; }
+    .bar nav a.opt { display: none; }
+    .explain { grid-template-columns: 1fr; gap: 40px; }
+    figure.mac { position: static; }
+    .why { grid-template-columns: 1fr; gap: 28px; }
+    dl.terms { grid-template-columns: 1fr; }
+    dl.terms dt { border-bottom: 0; padding-bottom: 0; }
     .claim { grid-template-columns: 1fr; gap: 16px; }
     ol.track { grid-template-columns: 1fr 1fr; row-gap: 28px; }
     ol.steps { grid-template-columns: 1fr; gap: 28px; }
     td.how { display: none; }
+    section { padding: 72px 0; }
   }
   @media (max-width: 520px) {
     body { font-size: 17px; }
     .wrap { padding-inline: 18px; }
-    h1 { font-size: 38px; }
+    h1 { font-size: 42px; }
+    .lede { font-size: 18px; }
+    .facts { gap: 16px 28px; margin-top: 44px; }
+    .facts b { font-size: 24px; }
+    figure.mac { padding: 16px; }
     .array { grid-template-columns: 40px repeat(8, 1fr); gap: 4px; }
     .scalar { grid-template-columns: 40px repeat(16, 1fr); }
     .cell { font-size: 11px; }
     ol.track { grid-template-columns: 1fr; }
+    ul.log li { grid-template-columns: 1fr; gap: 2px; }
+    .stage .note { left: 18px; right: auto; }
   }
   @media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
 </style>
 </head>
 <body>
-<header class="wrap bar">
-  <a class="mark" href="#">Xgrow <small>AIDOT series</small></a>
-  <a class="ask" href="mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request">Request the datasheet</a>
-</header>
+<div class="stage">
+  <video id="bg" muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="https://assets.mixkit.co/videos/1141/1141-720.mp4" type="video/mp4">
+  </video>
+  <div class="tint"></div>
+  <header class="wrap bar">
+    <a class="mark" href="#">Xgrow <small>AIDOT series</small></a>
+    <nav aria-label="Sections">
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#results">Results</a>
+      <a href="#evaluate">Evaluate</a>
+    </nav>
+  </header>
+  <div class="wrap hero">
+    <h1>Sixteen multiply‑adds in one RISC‑V instruction.</h1>
+    <p class="lede">AIDOT16 is a small AI unit that plugs into a RISC‑V core. It multiplies 4‑bit weights by 8‑bit activations, sixteen at a time, so on-device AI runs in far fewer cycles. It is licensed as IP, with RTL, tests and a C kit.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request">Request the datasheet</a>
+      <a class="btn plain" href="#how">See how it works</a>
+    </div>
+    <div class="facts">
+      <div><b>10×</b>fewer cycles per word, tiny language model</div>
+      <div><b>39×</b>on the 32‑bit CV32E40X</div>
+      <div><b>0.011 mm²</b>unit size at 55 nm</div>
+    </div>
+  </div>
+  <div class="note">All figures from simulation or synthesis. Footage: Mixkit<button class="vidctl" id="vidctl" type="button" hidden>Pause video</button></div>
+</div>
 
 <main>
-  <div class="wrap hero">
-    <div>
-      <h1>Sixteen multiply‑adds in one RISC‑V instruction.</h1>
-      <p class="lede">AIDOT16 is a small AI unit that plugs into a RISC‑V core. It multiplies 4‑bit weights by 8‑bit activations, sixteen at a time, so on-device AI runs in far fewer cycles. It is licensed as IP, with RTL, tests and a C kit.</p>
-      <div class="actions">
-        <a class="btn primary" href="mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request">Request the datasheet</a>
-        <a class="btn plain" href="#results">See the results</a>
+  <section id="how">
+    <div class="wrap explain">
+      <div>
+        <h2>One instruction does the work of sixteen.</h2>
+        <p class="intro">Most of the time an AI model spends on a small chip goes into one job: multiply a weight by an input, add it to a running total, repeat. AIDOT16 does sixteen of those in a single step.</p>
+        <ol class="walk">
+          <li><h3>Inputs are loaded once</h3><p>Eight 8‑bit activations (sound, sensor or image values) sit in one 64‑bit register, ready to be reused by every row of weights.</p></li>
+          <li><h3>One instruction, two rows</h3><p>AIDOT16 takes two rows of eight 4‑bit weights and multiplies each by the same eight inputs: sixteen multiply‑adds at once.</p></li>
+          <li><h3>Results land in normal registers</h3><p>Both row sums come back in one ordinary RISC‑V register, so the rest of the program, compiler and operating system stay the same.</p></li>
+        </ol>
       </div>
+      <figure class="mac" aria-labelledby="mac-cap">
+        <div class="array" id="array" aria-hidden="true"></div>
+        <div class="scalar" id="scalar" aria-hidden="true"><span class="lbl">Plain</span></div>
+        <div class="figbar">
+          <button type="button" id="run">Run one instruction</button>
+          <span class="count" id="count" aria-live="polite">AIDOT16: <b>1 step</b> / plain RISC‑V: <b>16 steps</b></span>
+        </div>
+        <figcaption id="mac-cap">Gold cells: the sixteen products AIDOT16 computes in one instruction. Bottom bar: the same work on a plain core, one multiply‑add at a time.</figcaption>
+      </figure>
     </div>
+  </section>
 
-    <figure class="mac" aria-labelledby="mac-cap">
-      <div class="array" id="array" aria-hidden="true"></div>
-      <div class="scalar" id="scalar" aria-hidden="true"><span class="lbl" style="font-size:13px;color:var(--muted)">Plain</span></div>
-      <div class="figbar">
-        <button type="button" id="run">Run one instruction</button>
-        <span class="count" id="count" aria-live="polite">AIDOT16: <b>1 step</b> / plain RISC‑V: <b>16 steps</b></span>
+  <section>
+    <div class="wrap">
+      <h2>Why it is built this way</h2>
+      <p class="intro">Three choices keep AIDOT16 small enough for low-cost chips and simple enough to add to a core you already have.</p>
+      <div class="why">
+        <div><h3>4‑bit weights</h3><p>Small AI models keep their accuracy with 4‑bit weights, and each weight needs a quarter of the memory of a 16‑bit one. Less memory traffic means less time and less power.</p></div>
+        <div><h3>Inside the CPU, not beside it</h3><p>AIDOT16 is an instruction, not a separate accelerator. There is no driver, no data copy to another chip and no second programming model.</p></div>
+        <div><h3>A standard plug</h3><p>It connects through the CORE‑V eXtension Interface, so it fits cores such as CVA6 and CV32E40X without changes to their pipeline.</p></div>
       </div>
-      <figcaption id="mac-cap">Two rows of weights share one set of eight activations: sixteen products, summed per row, in a single instruction. The plain core does the same work one multiply‑add at a time.</figcaption>
-    </figure>
-  </div>
+      <dl class="terms">
+        <dt>RISC‑V</dt><dd>An open instruction set used by a fast-growing share of new chips. Anyone may build a RISC‑V core and add their own instructions.</dd>
+        <dt>INT4 / INT8</dt><dd>Whole numbers stored in 4 or 8 bits. AI models use them in place of larger numbers to save memory and energy.</dd>
+        <dt>RTL simulation</dt><dd>Running the real hardware design, cycle by cycle, on a computer. It shows exactly how the chip behaves before it is made.</dd>
+        <dt>TensorFlow Lite Micro</dt><dd>Google's library for running AI models on small chips. AIDOT speeds up its standard int8 layers without changing the model.</dd>
+        <dt>Formal proof</dt><dd>A mathematical check that covers every possible input, not only the ones a test happens to try.</dd>
+      </dl>
+    </div>
+  </section>
 
   <section id="results">
     <div class="wrap">
@@ -179,26 +270,33 @@
   <section>
     <div class="wrap">
       <h2>What has been checked</h2>
-      <p class="intro">Every figure below comes from simulation or from a layout estimate. None is measured on silicon yet, and each one says how it was produced.</p>
+      <p class="intro">Every figure below comes from simulation or from a synthesis estimate. None is measured on silicon yet, and each one says how it was produced.</p>
       <table>
         <thead><tr><th>Check</th><th>Result</th><th>How</th></tr></thead>
         <tbody>
-          <tr><td>The maths itself</td><td class="v">Proven</td><td class="how">Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors</td></tr>
+          <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
           <tr><td>32-bit cores too</td><td class="v">39× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector vs plain C, 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
           <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
-          <tr><td>Size on a real 55 nm process</td><td class="v">0.011 mm²</td><td class="how">AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); synthesis estimate, before layout</td></tr>
-          <tr><td>RISC‑V architecture tests</td><td class="v">64 / 64</td><td class="how">riscv-arch-test rv64i_m, signatures compared with the Spike reference</td></tr>
-          <tr><td>General CPU speed</td><td class="v">2.15 CoreMark/MHz</td><td class="how">Short CoreMark run on CVA6 RTL, checksums correct, not a certified score</td></tr>
-          <tr><td>TensorFlow Lite Micro</td><td class="v">6.6× faster</td><td class="how">int8 fully-connected layer, bit-exact with the official TFLM reference kernel, no model changes; CVA6 RTL simulation</td></tr>
-          <tr><td>Standard INT8 models</td><td class="v">Supported</td><td class="how">INT8 × INT8 kernels on the same unit, exact against a plain reference</td></tr>
-          <tr><td>Repeatable by anyone</td><td class="v">All pass</td><td class="how">The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine</td></tr>
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit</td></tr>
-          <tr><td>Next version, unit alone</td><td class="v">15.3 of 16</td><td class="how">Multiply-adds per cycle while busy, with local scratchpads, in Verilator</td></tr>
-          <tr><td>Next version, inside CVA6</td><td class="v">5.3× faster</td><td class="how">INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation</td></tr>
-          <tr><td>Matrix-matrix, inside CVA6</td><td class="v">5.2× faster</td><td class="how">INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation</td></tr>
-          <tr><td>Next version, formal check</td><td class="v">No failure</td><td class="how">Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof)</td></tr>
+          <tr><td>The maths itself</td><td class="v">Proven</td><td class="how">Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors</td></tr>
+          <tr><td>Size on a real 55 nm process</td><td class="v">0.011 mm²</td><td class="how">AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); synthesis estimate, before layout</td></tr>
         </tbody>
       </table>
+      <details class="more">
+        <summary>Show all checks</summary>
+        <table>
+          <tbody>
+            <tr><td>RISC‑V architecture tests</td><td class="v">64 / 64</td><td class="how">riscv-arch-test rv64i_m, signatures compared with the Spike reference</td></tr>
+            <tr><td>General CPU speed</td><td class="v">2.15 CoreMark/MHz</td><td class="how">Short CoreMark run on CVA6 RTL, checksums correct, not a certified score</td></tr>
+            <tr><td>Standard INT8 models</td><td class="v">Supported</td><td class="how">INT8 × INT8 kernels on the same unit, exact against a plain reference</td></tr>
+            <tr><td>Repeatable by anyone</td><td class="v">All pass</td><td class="how">The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine</td></tr>
+            <tr><td>Next version, unit alone</td><td class="v">15.3 of 16</td><td class="how">Multiply-adds per cycle while busy, with local scratchpads, in Verilator</td></tr>
+            <tr><td>Next version, inside CVA6</td><td class="v">5.3× faster</td><td class="how">INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation</td></tr>
+            <tr><td>Matrix-matrix, inside CVA6</td><td class="v">5.2× faster</td><td class="how">INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation</td></tr>
+            <tr><td>Next version, formal check</td><td class="v">No failure</td><td class="how">Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof)</td></tr>
+          </tbody>
+        </table>
+      </details>
     </div>
   </section>
 
@@ -232,7 +330,7 @@
     </div>
   </section>
 
-  <section>
+  <section class="close" id="evaluate">
     <div class="wrap">
       <h2>How to evaluate it</h2>
       <p class="intro">The design itself stays private. Evaluation starts with a mutual NDA.</p>
@@ -241,6 +339,10 @@
         <li><h3>Read the datasheet</h3><p>Full results, integration guide and the trust pack: ownership, support and escrow.</p></li>
         <li><h3>Start a pilot</h3><p>Integrate it with your core and run your own models, with direct engineering support.</p></li>
       </ol>
+      <div class="actions">
+        <a class="btn primary" href="mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request">Request the datasheet</a>
+        <a class="btn plain" href="mailto:efajtahamid@gmail.com?subject=AIDOT16%20question">Ask a question</a>
+      </div>
     </div>
   </section>
 </main>
@@ -254,6 +356,19 @@
 
 <script>
   (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* background footage: plays only when motion is welcome; a pause button is always offered */
+    var v = document.getElementById('bg'), vc = document.getElementById('vidctl');
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (v && !reduce && !saveData) {
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      vc.hidden = false;
+      vc.addEventListener('click', function () {
+        if (v.paused) { v.play(); vc.textContent = 'Pause video'; } else { v.pause(); vc.textContent = 'Play video'; }
+      });
+      v.addEventListener('error', function () { v.remove(); vc.hidden = true; }, true);
+    }
+
     var w = [[3,-5,7,-2,1,-8,6,-1],[-4,2,-6,5,-3,7,-1,4]];
     var arr = document.getElementById('array'), sc = document.getElementById('scalar');
     var cells = [], ticks = [];
@@ -268,8 +383,7 @@
     for (var k = 0; k < 8; k++) add(acts, 'cell', a[k]);
     arr.parentNode.insertBefore(acts, arr.nextSibling);
     for (var t = 0; t < 16; t++) ticks.push(add(sc, 'tick', ''));
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, timer = null;
-    var count = document.getElementById('count');
+    var timer = null, count = document.getElementById('count');
     document.getElementById('run').addEventListener('click', function () {
       clearInterval(timer);
       cells.forEach(function (c) { c.classList.remove('on'); });
