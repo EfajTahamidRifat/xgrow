@@ -286,8 +286,8 @@
         <thead><tr><th>Check</th><th>Result</th><th>How</th></tr></thead>
         <tbody>
           <tr><td>Runs on a real FPGA</td><td class="v">6 billion / 0 errors</td><td class="how">The AIDOT16 unit on a Xilinx Artix-7 FPGA (Digilent Arty A7-35T) at 100 MHz, checked against an independent reference on new random inputs every cycle: 5,972,688,896 results in 60 seconds, 0 mismatches. Unit test design, not a finished chip; built with open-source tools</td></tr>
-          <tr><td>TensorFlow Lite Micro</td><td class="v">3.6× to 7.5×</td><td class="how">Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes, vs TFLM's own reference loops on CVA6 RTL: fully-connected (256 inputs, 64 outputs) 7.5×, convolution (8×8×16, 3×3, 16 outputs) 4.8×, depthwise convolution (the micro_speech layer) 3.6×</td></tr>
-            <tr><td>TFLM on v1.1</td><td class="v">up to 16.9×</td><td class="how">The same standard int8 layers on v1.1 (local memory, DMA, streaming instruction), outputs identical to TFLM: fully-connected 256→64 16.9×, convolution 8×8×16, 3×3→16 6.0×, depthwise (micro_speech layer) 4.2× vs TFLM reference loops, CVA6 RTL simulation</td></tr>
+          <tr><td>v1.0, TensorFlow Lite Micro</td><td class="v">3.6× to 7.5×</td><td class="how">Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes, vs TFLM's own reference loops on CVA6 RTL: fully-connected (256 inputs, 64 outputs) 7.5×, convolution (8×8×16, 3×3, 16 outputs) 4.8×, depthwise convolution (the micro_speech layer) 3.6×</td></tr>
+            <tr><td>v1.1 (in development), TFLM</td><td class="v">up to 16.9×</td><td class="how">The same standard int8 layers on v1.1 (local memory, DMA, streaming instruction), outputs identical to TFLM: fully-connected 256→64 16.9×, convolution 8×8×16, 3×3→16 6.0×, depthwise (micro_speech layer) 4.2× vs TFLM reference loops, CVA6 RTL simulation</td></tr>
           <tr><td>32-bit cores too</td><td class="v">11× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector 64×256 in 8,668 cycles vs 96,423 for the fastest plain code we could write (weights stored as int8, unrolled, -O3) and 340,549 (39×) for simple C; 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
           <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; bit-exact with the reference. On CVA6 RTL the next version needs 1.33 M cycles per clip (about 13 ms at 100 MHz), 1.7× faster than v1.0</td></tr>
@@ -306,13 +306,14 @@
             <tr><td>General CPU speed</td><td class="v">2.15 CoreMark/MHz</td><td class="how">Short CoreMark run on CVA6 RTL, checksums correct, not a certified score</td></tr>
             <tr><td>Standard INT8 models</td><td class="v">Supported</td><td class="how">INT8 × INT8 kernels on the same unit, exact against a plain reference</td></tr>
             <tr><td>Repeatable by anyone</td><td class="v">All pass</td><td class="how">The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine</td></tr>
-            <tr><td>Next version, unit alone</td><td class="v">15.3 of 16</td><td class="how">Multiply-adds per cycle while busy, with local scratchpads, in Verilator</td></tr>
-            <tr><td>Next version, inside CVA6</td><td class="v">5.3× faster</td><td class="how">INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation</td></tr>
-            <tr><td>Matrix-matrix, inside CVA6</td><td class="v">5.2× faster</td><td class="how">INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation</td></tr>
-            <tr><td>Next version, formal check</td><td class="v">No failure</td><td class="how">Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof)</td></tr>
+            <tr><td>v1.1 (in development), unit alone</td><td class="v">15.3 of 16</td><td class="how">Multiply-adds per cycle while busy, with local scratchpads, in Verilator</td></tr>
+            <tr><td>v1.1 (in development), inside CVA6</td><td class="v">5.3× faster</td><td class="how">INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation</td></tr>
+            <tr><td>v1.1 (in development), matrix-matrix</td><td class="v">5.2× faster</td><td class="how">INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation</td></tr>
+            <tr><td>v1.1 (in development), formal check</td><td class="v">No failure</td><td class="how">Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof)</td></tr>
           </tbody>
         </table>
       </details>
+      <p class="after">How these were measured: every number comes from one tagged design version (private repo, commit 6dc9e72, 26 Dec 2026). CPU setups: CVA6 64-bit (cv64a6, Verilator RTL) and CV32E40X (Verilator RTL); compiler riscv64-unknown-elf-gcc 13.2, -O2, -march=rv64gc (32-bit: -march=rv32imc). Speed-ups compare against the stated baseline on the same core and the same compiler. Status tags: “simulation” = cycle-accurate RTL; “after routing” = full layout; “estimate” = synthesis only. Nothing is measured on manufactured silicon yet. Evaluation licensees get the same test kit and can rerun every row.</p>
     </div>
   </section>
 
@@ -344,7 +345,7 @@
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>Standard TensorFlow Lite Micro int8 layers run on AIDOT with no model changes: same outputs, bit for bit, as the official TFLM kernel, and 6.6× faster on CVA6.</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>First size estimate on a real 55 nm process: about 0.011 mm² for the AIDOT16 unit (synthesis, before layout).</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>AIDOT8 runs on the unmodified OpenHW CV32E40X: INT4 matrix-vector about 39× faster than plain C, exact even under heavy random interrupts.</p></li>
-        <li><time datetime="2026-12-25">25 Dec 2026</time><p>Next version runs inside CVA6 with scratchpads and DMA: 5.3× (matrix-vector) and 5.2× (matrix-matrix) faster than v1.0, same results.</p></li>
+        <li><time datetime="2026-12-25">25 Dec 2026</time><p>v1.1 (in development) runs inside CVA6 with scratchpads and DMA: 5.3× (matrix-vector) and 5.2× (matrix-matrix) faster than v1.0, same results.</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>Full CPU test set passes 123 of 123; new formal checks of the next version's engine and DMA (one bug found and fixed).</p></li>
         <li><time datetime="2026-12-25">25 Dec 2026</time><p>A 12-word speech model runs at 90.9% accuracy, bit-exact with its reference; the whole test kit reruns with one command on a clean machine.</p></li>
         <li><time datetime="2026-12-24">24 Dec 2026</time><p>AIDOT16 v1.0 released: RTL, C kit with ready AI kernels, formal proof, datasheet.</p></li>
