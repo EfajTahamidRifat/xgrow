@@ -132,3 +132,4 @@ Email [efajtahamid@gmail.com](mailto:efajtahamid@gmail.com) &nbsp;|&nbsp; X [@et
 | AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; target January 2027 |
 | AIDOT‑M v2 | In design | matrix engine for phones, laptops, edge servers |
 | AI subsystem v3 | Planned | complete AI block |
+| AIDOT v4 | Planned | complete AI chip design, ready for silicon; the last AIDOT (then a new family, new name) |

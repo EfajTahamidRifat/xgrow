@@ -137,12 +137,13 @@
   ul.log p { margin: 0; font-size: 17px; }
 
   /* roadmap & steps: real sequences, so numbered */
-  ol.track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--ink); }
+  ol.track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 2px solid var(--ink); }
   ol.track li { padding: 18px 20px 0 0; }
   ol.track .ver { font-weight: 850; font-variation-settings: "wdth" 125; font-size: 32px; }
   ol.track .state { font-size: 14px; font-weight: 650; margin: 2px 0 10px; }
   ol.track .state.now { color: var(--oxide); }
   ol.track p { margin: 0; font-size: 16px; color: var(--muted); max-width: 20em; }
+  p.after { margin: 28px 0 0; font-size: 17px; color: var(--muted); max-width: 46em; }
   ol.track li.done { border-top: 6px solid var(--oxide); margin-top: -4px; padding-top: 14px; }
 
   .close { background: var(--ink); color: var(--paper); border-top: 0; }
@@ -358,13 +359,15 @@
   <section>
     <div class="wrap">
       <h2>Where it is going</h2>
-      <p class="intro">The AIDOT series grows one step at a time, and each version builds on the one before. AIDOT16 v1.0 is the one available today.</p>
+      <p class="intro">The AIDOT series grows in five steps, from one instruction to a complete AI chip. Each version builds on the one before. AIDOT16 v1.0 is available today.</p>
       <ol class="track">
         <li class="done"><div class="ver">v1.0</div><div class="state now">Available</div><p>The AIDOT16 instruction on a 64‑bit RISC‑V core, with C kit and test suite. AIDOT8 for 32‑bit cores runs on the CV32E40X.</p></li>
         <li><div class="ver">v1.1</div><div class="state">In development</div><p>Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle. Now running inside CVA6 in simulation.</p></li>
-        <li><div class="ver">v2</div><div class="state">Planned</div><p>A configurable matrix engine with INT8, INT16 and mixed precision.</p></li>
+        <li><div class="ver">v2</div><div class="state">Planned</div><p>AIDOT‑M: a matrix engine, a grid of AIDOT units with INT8, INT16 and mixed precision, for phones, laptops and edge servers.</p></li>
         <li><div class="ver">v3</div><div class="state">Planned</div><p>A complete AI subsystem: control core, scheduler, dataflow controller and memory hierarchy.</p></li>
+        <li><div class="ver">v4</div><div class="state">Planned</div><p>A complete AI chip design: RISC‑V CPUs, the AI subsystem, memory and I/O together, ready to make in silicon. The last AIDOT.</p></li>
       </ol>
+      <p class="after">After v4, the work continues as a new chip family under a new name.</p>
     </div>
   </section>
 
@@ -381,6 +384,7 @@
           <tr><td>AIDOT16 v1.1</td><td class="v">In development</td><td class="how">Local memory, DMA and a streaming instruction that keeps the unit busy every cycle. Target: January 2027</td></tr>
           <tr><td>AIDOT‑M v2</td><td class="v">In design</td><td class="how">A matrix engine: a grid of AIDOT units for phones, laptops and edge servers</td></tr>
           <tr><td>AI subsystem v3</td><td class="v">Planned</td><td class="how">A complete AI block: control core, scheduler and memory system</td></tr>
+          <tr><td>AIDOT v4</td><td class="v">Planned</td><td class="how">A complete AI chip design (CPUs, AI subsystem, memory, I/O), ready for silicon. The last AIDOT version</td></tr>
         </tbody>
       </table>
     </div>
