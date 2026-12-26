@@ -297,6 +297,7 @@
         <table>
           <tbody>
             <tr><td>RISC‑V architecture tests</td><td class="v">64 / 64</td><td class="how">riscv-arch-test rv64i_m, signatures compared with the Spike reference</td></tr>
+            <tr><td>Random programs</td><td class="v">734 / 734</td><td class="how">riscv-dv random RV64 programs with AIDOT16 mixed in (including back-to-back use), run on CVA6 RTL; every AIDOT16 result checked against the exact model</td></tr>
             <tr><td>General CPU speed</td><td class="v">2.15 CoreMark/MHz</td><td class="how">Short CoreMark run on CVA6 RTL, checksums correct, not a certified score</td></tr>
             <tr><td>Standard INT8 models</td><td class="v">Supported</td><td class="how">INT8 × INT8 kernels on the same unit, exact against a plain reference</td></tr>
             <tr><td>Repeatable by anyone</td><td class="v">All pass</td><td class="how">The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine</td></tr>

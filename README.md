@@ -44,6 +44,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Size on a real 55 nm process | **0.011 mm²** | AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); unit logic only, scratchpad memory not included; synthesis estimate, before layout |
 | Speed and power at 55 nm | **350 MHz / 1 mW** | Worst-case corner about 350 MHz, typical about 640 MHz; about 1 mW at 100 MHz while busy, about 0.6 pJ per multiply-add. OpenSTA, before layout |
 | RISC-V architecture tests | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
+| Random programs | **734 / 734** | riscv-dv random RV64 programs with AIDOT16 mixed in, run on CVA6 RTL; every AIDOT16 result checked against the exact model |
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
 | Runs on a real FPGA | **6 billion / 0 errors** | AIDOT16 unit on a Xilinx Artix-7 (Arty A7-35T) at 100 MHz vs an independent reference, random inputs every cycle: 5,972,688,896 results in 60 s, 0 mismatches. Unit test design, not a finished chip |
 | TensorFlow Lite Micro | **2.9× to 7.5×** | Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes: fully-connected 7.5×, convolution 4.8×, depthwise 2.9× vs TFLM reference loops on CVA6 RTL |
