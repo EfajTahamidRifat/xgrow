@@ -313,7 +313,7 @@
           </tbody>
         </table>
       </details>
-      <p class="after">How these were measured: every number comes from one tagged design version (private repo, commit 6dc9e72, 26 Dec 2026). CPU setups: CVA6 64-bit (cv64a6, Verilator RTL) and CV32E40X (Verilator RTL); compiler riscv64-unknown-elf-gcc 13.2, -O2, -march=rv64gc (32-bit: -march=rv32imc). Speed-ups compare against the stated baseline on the same core and the same compiler. Status tags: “simulation” = cycle-accurate RTL; “after routing” = full layout; “estimate” = synthesis only. Nothing is measured on manufactured silicon yet. Evaluation licensees get the same test kit and can rerun every row.</p>
+      <p class="after">How these were measured: every number comes from one tagged design version (private repo, commit 6dc9e72, 26 Dec 2026). CPU setups: CVA6 64-bit (cv64a6_imafdc_sv39, Verilator RTL) and CV32E40X (Verilator RTL); compiler riscv64-unknown-elf-gcc 13.2, -O2, -march=rv64gc (32-bit: -march=rv32im_zicsr; the "best C" baseline is hand-unrolled and built with -O3). Speed-ups compare against the stated baseline on the same core and the same compiler. Status tags: “simulation” = cycle-accurate RTL; “after routing” = full layout; “estimate” = synthesis only. Nothing is measured on manufactured silicon yet. Evaluation licensees get the same test kit and can rerun every row.</p>
     </div>
   </section>
 
