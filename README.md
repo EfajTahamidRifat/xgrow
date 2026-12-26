@@ -87,7 +87,7 @@ All speed figures are from cycle-accurate simulation; sizes are layout or synthe
 ## How to evaluate it
 
 1. **Sign a mutual NDA.** A standard mutual NDA, signed electronically.
-2. **Read the datasheet.** Full results, integration guide and the trust pack: ownership, support and escrow.
+2. **Read the datasheet.** Full results, integration guide and the trust pack: who owns the design and how support works.
 3. **Start a pilot.** Integrate it with your core and run your own models, with direct engineering support.
 
 To begin, email **[efajtahamid@gmail.com](mailto:efajtahamid@gmail.com?subject=AIDOT16%20datasheet%20request)**.
