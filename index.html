@@ -313,6 +313,21 @@
           </tbody>
         </table>
       </details>
+      <details class="more">
+        <summary>What each speed-up is compared against</summary>
+        <table>
+          <thead><tr><th>Result</th><th>Core</th><th>Compared against (“1×”)</th></tr></thead>
+          <tbody>
+            <tr><td>TFLM fully-connected: 7.5× (v1.0), 16.9× (v1.1)</td><td>CVA6, 64-bit</td><td class="how">TFLM’s reference FullyConnectedPerChannel loop, same inputs, same compiler (-O2)</td></tr>
+            <tr><td>TFLM convolution: 4.8× (v1.0), 6.0× (v1.1)</td><td>CVA6, 64-bit</td><td class="how">TFLM’s reference ConvPerChannel loop (-O2)</td></tr>
+            <tr><td>TFLM depthwise: 3.6× (v1.0), 4.2× (v1.1)</td><td>CVA6, 64-bit</td><td class="how">TFLM’s reference DepthwiseConvPerChannel loop (-O2)</td></tr>
+            <tr><td>Matrix-vector: 11×</td><td>CV32E40X, 32-bit (AIDOT8)</td><td class="how">Hand-unrolled C with pre-expanded weights and 4 running sums (-O3)</td></tr>
+            <tr><td>Matrix-vector: 39×</td><td>CV32E40X, 32-bit (AIDOT8)</td><td class="how">A simple C loop</td></tr>
+            <tr><td>Language model: 10× fewer cycles per word</td><td>CVA6, 64-bit</td><td class="how">The same program in plain C, without AIDOT</td></tr>
+          </tbody>
+        </table>
+        <p class="after">In every row, both versions run on the same core with the same compiler and the outputs are checked to be identical before the cycles are counted. Not yet compared: RISC‑V vector (RVV) or packed-SIMD code, because CVA6 and CV32E40X as tested have neither.</p>
+      </details>
       <p class="after">How these were measured: every number comes from one tagged design version (private repo, commit 6dc9e72, 26 Dec 2026). CPU setups: CVA6 64-bit (cv64a6_imafdc_sv39, Verilator RTL) and CV32E40X (Verilator RTL); compiler riscv64-unknown-elf-gcc 13.2, -O2, -march=rv64gc (32-bit: -march=rv32im_zicsr; the "best C" baseline is hand-unrolled and built with -O3). Speed-ups compare against the stated baseline on the same core and the same compiler. Status tags: “simulation” = cycle-accurate RTL; “after routing” = full layout; “estimate” = synthesis only. Nothing is measured on manufactured silicon yet. Evaluation licensees get the same test kit and can rerun every row.</p>
     </div>
   </section>
