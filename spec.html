@@ -101,7 +101,7 @@ rd = (hi × 2^32 + lo) mod 2^64</pre>
 <tr><td>Formal proof (SymbiYosys, k-induction)</td><td>AIDOT16 unit: for every possible input, at every cycle, the output equals the reference result of the inputs 5 clocks earlier</td><td>Proven</td></tr>
 <tr><td>Real FPGA (Artix-7, 100 MHz)</td><td>AIDOT16 unit against an independent reference circuit, random inputs</td><td>5,972,688,896 checks, 0 errors</td></tr>
 <tr><td>Random programs (riscv-dv)</td><td>AIDOT16 mixed into random RV64 programs with branches and back-to-back use, on CVA6 RTL; every result checked</td><td>734 / 734</td></tr>
-<tr><td>CPU regression</td><td>riscv-tests and architecture tests on CVA6 with the unit attached</td><td>123 / 123</td></tr>
+<tr><td>CPU regression</td><td>riscv-tests and architecture tests on CVA6 with the unit attached</td><td>125 / 125</td></tr>
 <tr><td>AIDOT8-32 on CV32E40X</td><td>20,064 instructions, all 8 slots, chained results; plus the interrupt stress run</td><td>0 errors</td></tr>
 </tbody></table></div>
 <p class="note">Physical: the AIDOT16 unit passes a full layout on SkyWater SKY130 (130 nm) at 250 MHz after routing, typical corner, with 0 design-rule violations. Not yet covered: silicon. Speed, area and power figures on the main page are labelled as simulation or estimate until measured on a chip.</p>
