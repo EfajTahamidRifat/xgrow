@@ -137,7 +137,7 @@ Each version is a separate product, licensed on its own. v1.0 is only an instruc
 | AIDOT16 v1.0 | Available (25 Dec 2026) | 16 multiply-adds per instruction on CVA6; FPGA-checked, 6 billion results, 0 errors |
 | AIDOT8 v1.0 | Available (25 Dec 2026) | 32-bit version for CV32E40X; 11× vs best plain code, measured on a real FPGA |
 | TFLM kernels v1.0 | Available (26 Dec 2026) | int8 TFLM layers, bit-exact: FC 7.5×, conv 4.8×, depthwise 3.6× (simulation) |
-| AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; TFLM FC 16.9×, conv 6.0× (simulation); target January 2027 |
+| AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; TFLM FC 16.9×, conv 11.0× (simulation); target January 2027 |
 | AIDOT‑M v2 | In design | matrix engine for phones, laptops, edge servers |
 | AI subsystem v3 | Planned | complete AI block |
 | AIDOT v4 | Planned | complete AI chip design, ready for silicon; the last AIDOT (then a new family, new name) |
