@@ -48,6 +48,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
 | Runs on a real FPGA | **6 billion / 0 errors** | AIDOT16 unit on a Xilinx Artix-7 (Arty A7-35T) at 100 MHz vs an independent reference, random inputs every cycle: 5,972,688,896 results in 60 s, 0 mismatches. Unit test design, not a finished chip |
 | TensorFlow Lite Micro | **2.9× to 7.5×** | Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes: fully-connected 7.5×, convolution 4.8×, depthwise 2.9× vs TFLM reference loops on CVA6 RTL |
+| TFLM on v1.1 | **up to 16.9×** | Same int8 layers on v1.1, identical outputs: fully-connected 16.9×, convolution 6.0× vs TFLM reference, CVA6 RTL simulation |
 | Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
 | Repeatable by anyone | **All pass** | The whole test kit runs with one command; checked end to end on a clean Ubuntu 24.04 machine |
 | Real speech model | **90.9 %** | 12-word keyword spotting, INT4 weights, 4,888 test clips; C on AIDOT16 matches the reference bit for bit |
@@ -129,7 +130,7 @@ Email [efajtahamid@gmail.com](mailto:efajtahamid@gmail.com) &nbsp;|&nbsp; X [@et
 | AIDOT16 v1.0 | Available (25 Dec 2026) | 16 multiply-adds per instruction on CVA6; FPGA-checked, 6 billion results, 0 errors |
 | AIDOT8 v1.0 | Available (25 Dec 2026) | 32-bit version for CV32E40X; 11× vs best plain code (simulation) |
 | TFLM kernels v1.0 | Available (26 Dec 2026) | int8 TFLM layers, bit-exact: FC 7.5×, conv 4.8×, depthwise 2.9× (simulation) |
-| AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; target January 2027 |
+| AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; TFLM FC 16.9×, conv 6.0× (simulation); target January 2027 |
 | AIDOT‑M v2 | In design | matrix engine for phones, laptops, edge servers |
 | AI subsystem v3 | Planned | complete AI block |
 | AIDOT v4 | Planned | complete AI chip design, ready for silicon; the last AIDOT (then a new family, new name) |

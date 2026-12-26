@@ -286,6 +286,7 @@
         <tbody>
           <tr><td>Runs on a real FPGA</td><td class="v">6 billion / 0 errors</td><td class="how">The AIDOT16 unit on a Xilinx Artix-7 FPGA (Digilent Arty A7-35T) at 100 MHz, checked against an independent reference on new random inputs every cycle: 5,972,688,896 results in 60 seconds, 0 mismatches. Unit test design, not a finished chip; built with open-source tools</td></tr>
           <tr><td>TensorFlow Lite Micro</td><td class="v">2.9× to 7.5×</td><td class="how">Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes, vs TFLM's own reference loops on CVA6 RTL: fully-connected (256 inputs, 64 outputs) 7.5×, convolution (8×8×16, 3×3, 16 outputs) 4.8×, depthwise convolution (the micro_speech layer) 2.9×</td></tr>
+            <tr><td>TFLM on v1.1</td><td class="v">up to 16.9×</td><td class="how">The same standard int8 layers on v1.1 (local memory, DMA, streaming instruction), outputs identical to TFLM: fully-connected 256→64 16.9×, convolution 8×8×16, 3×3→16 6.0× vs TFLM reference loops, CVA6 RTL simulation</td></tr>
           <tr><td>32-bit cores too</td><td class="v">11× faster</td><td class="how">AIDOT8 on the unmodified OpenHW CV32E40X through its eXtension Interface: INT4 matrix-vector 64×256 in 8,668 cycles vs 96,423 for the fastest plain code we could write (weights stored as int8, unrolled, -O3) and 340,549 (39×) for simple C; 20,064 results exact, also under heavy random interrupts; RTL simulation</td></tr>
           <tr><td>Does not break the CPU</td><td class="v">123 / 123</td><td class="how">riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL</td></tr>
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; bit-exact with the reference. On CVA6 RTL the next version needs 1.33 M cycles per clip (about 13 ms at 100 MHz), 1.7× faster than v1.0</td></tr>
@@ -336,6 +337,7 @@
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-26">26 Dec 2026</time><p>v1.1 runs standard TFLM layers: fully-connected 16.9× faster, convolution 6.0×, outputs identical (CVA6 simulation).</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>TFLM layers got faster: fully-connected now 7.5×, convolution 4.8× on CVA6, outputs still identical.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>Depthwise convolution (the main layer of TFLM's speech example) now runs on AIDOT: identical outputs, 2.9× faster on CVA6.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>TensorFlow Lite Micro convolution layers now run on AIDOT too: same outputs as the official kernel, bit for bit, and 3.7× faster on CVA6.</p></li>
@@ -362,7 +364,7 @@
       <p class="intro">The AIDOT series grows in five steps, from one instruction to a complete AI chip. Each version builds on the one before. AIDOT16 v1.0 is available today.</p>
       <ol class="track">
         <li class="done"><div class="ver">v1.0</div><div class="state now">Available</div><p>The AIDOT16 instruction on a 64‑bit RISC‑V core, with C kit and test suite. AIDOT8 for 32‑bit cores runs on the CV32E40X.</p></li>
-        <li><div class="ver">v1.1</div><div class="state">In development</div><p>Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle. Now running inside CVA6 in simulation.</p></li>
+        <li><div class="ver">v1.1</div><div class="state">In development</div><p>Local scratchpads, DMA and a streaming instruction that keeps the unit fed every cycle. Runs TFLM layers up to 16.9× faster in CVA6 simulation.</p></li>
         <li><div class="ver">v2</div><div class="state">Planned</div><p>AIDOT‑M: a matrix engine, a grid of AIDOT units with INT8, INT16 and mixed precision, for phones, laptops and edge servers.</p></li>
         <li><div class="ver">v3</div><div class="state">Planned</div><p>A complete AI subsystem: control core, scheduler, dataflow controller and memory hierarchy.</p></li>
         <li><div class="ver">v4</div><div class="state">Planned</div><p>A complete AI chip design: RISC‑V CPUs, the AI subsystem, memory and I/O together, ready to make in silicon. The last AIDOT.</p></li>
@@ -381,7 +383,7 @@
           <tr><td>AIDOT16 v1.0</td><td class="v">Available</td><td class="how">Released 25 Dec 2026. 16 multiply-adds per instruction on a 64-bit RISC-V core (CVA6), C kit, test suite, formal proofs. Checked on a real FPGA: 6 billion results, 0 errors</td></tr>
           <tr><td>AIDOT8 v1.0</td><td class="v">Available</td><td class="how">Released 25 Dec 2026. The 32-bit version for the CV32E40X core, no core changes. 11× faster than the best plain code (simulation)</td></tr>
           <tr><td>TFLM kernels v1.0</td><td class="v">Available</td><td class="how">Released 26 Dec 2026. Standard TensorFlow Lite Micro int8 layers, bit-exact: fully-connected 7.5×, convolution 4.8×, depthwise 2.9× (simulation)</td></tr>
-          <tr><td>AIDOT16 v1.1</td><td class="v">In development</td><td class="how">Local memory, DMA and a streaming instruction that keeps the unit busy every cycle. Target: January 2027</td></tr>
+          <tr><td>AIDOT16 v1.1</td><td class="v">In development</td><td class="how">Local memory, DMA and a streaming instruction that keeps the unit busy every cycle. TFLM fully-connected 16.9×, convolution 6.0× (simulation). Target: January 2027</td></tr>
           <tr><td>AIDOT‑M v2</td><td class="v">In design</td><td class="how">A matrix engine: a grid of AIDOT units for phones, laptops and edge servers</td></tr>
           <tr><td>AI subsystem v3</td><td class="v">Planned</td><td class="how">A complete AI block: control core, scheduler and memory system</td></tr>
           <tr><td>AIDOT v4</td><td class="v">Planned</td><td class="how">A complete AI chip design (CPUs, AI subsystem, memory, I/O), ready for silicon. The last AIDOT version</td></tr>
