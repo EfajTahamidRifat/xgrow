@@ -68,7 +68,7 @@ pipeline. It runs on the 64-bit CVA6 and on the unmodified 32-bit CV32E40X.
 
 | Date | Update |
 |---|---|
-| 25 Dec 2026 | Standard TensorFlow Lite Micro int8 layers run on AIDOT with no model changes: bit-exact with the official TFLM kernel, 6.6× faster on CVA6 |
+| 25 Dec 2026 | Standard TensorFlow Lite Micro int8 layers run on AIDOT with no model changes: bit-exact with the official TFLM kernel; first fully-connected layer 6.6× faster on CVA6 (now 3.6× to 7.5× across layer types) |
 | 25 Dec 2026 | First size estimate on a real 55 nm process: about 0.011 mm² for the AIDOT16 unit (synthesis, before layout) |
 | 25 Dec 2026 | AIDOT8 runs on the unmodified OpenHW CV32E40X: INT4 matrix-vector about 39× faster than plain C, exact even under heavy random interrupts |
 | 25 Dec 2026 | Next version runs inside CVA6 with scratchpads and DMA: 5.3× (matrix-vector) and 5.2× (matrix-matrix) faster than v1.0 |
