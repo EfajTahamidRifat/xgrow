@@ -57,7 +57,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Next version, inside CVA6 | **5.3× faster** | INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation |
 | Matrix-matrix, inside CVA6 | **5.2× faster** | INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation |
 | Next version, formal check | **No failure** | Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof) |
-| 32-bit cores too | **11× faster** | AIDOT8 on the unmodified OpenHW CV32E40X: INT4 matrix-vector 64×256 in 8,668 cycles vs 96,423 for the fastest plain code we could write (int8 weights, unrolled) and 340,549 (39×) for simple C; exact, also under heavy interrupts; RTL simulation |
+| 32-bit cores, measured on a real FPGA | **11× faster** | Complete CV32E40X CPU with AIDOT8 on an Artix-7 FPGA at 16 MHz: INT4 matrix-vector 64×256 in 8,671 cycles vs 96,424 for the fastest plain code (int8 weights, unrolled) and 340,614 (39×) for simple C; 15 of 15 runs correct, same cycle counts as RTL simulation |
 
 <sub>None of these figures is measured on silicon yet.</sub>
 
@@ -135,7 +135,7 @@ Each version is a separate product, licensed on its own. v1.0 is only an instruc
 | Version | Status | What it is |
 |---|---|---|
 | AIDOT16 v1.0 | Available (25 Dec 2026) | 16 multiply-adds per instruction on CVA6; FPGA-checked, 6 billion results, 0 errors |
-| AIDOT8 v1.0 | Available (25 Dec 2026) | 32-bit version for CV32E40X; 11× vs best plain code (simulation) |
+| AIDOT8 v1.0 | Available (25 Dec 2026) | 32-bit version for CV32E40X; 11× vs best plain code, measured on a real FPGA |
 | TFLM kernels v1.0 | Available (26 Dec 2026) | int8 TFLM layers, bit-exact: FC 7.5×, conv 4.8×, depthwise 3.6× (simulation) |
 | AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; TFLM FC 16.9×, conv 6.0× (simulation); target January 2027 |
 | AIDOT‑M v2 | In design | matrix engine for phones, laptops, edge servers |
