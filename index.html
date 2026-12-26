@@ -321,8 +321,8 @@
             <tr><td>TFLM fully-connected: 7.5× (v1.0), 16.9× (v1.1)</td><td>CVA6, 64-bit</td><td class="how">TFLM’s reference FullyConnectedPerChannel loop, same inputs, same compiler (-O2)</td></tr>
             <tr><td>TFLM convolution: 4.8× (v1.0), 6.0× (v1.1)</td><td>CVA6, 64-bit</td><td class="how">TFLM’s reference ConvPerChannel loop (-O2)</td></tr>
             <tr><td>TFLM depthwise: 3.6× (v1.0), 4.2× (v1.1)</td><td>CVA6, 64-bit</td><td class="how">TFLM’s reference DepthwiseConvPerChannel loop (-O2)</td></tr>
-            <tr><td>Matrix-vector: 11×</td><td>CV32E40X, 32-bit (AIDOT8)</td><td class="how">Hand-unrolled C with pre-expanded weights and 4 running sums (-O3)</td></tr>
-            <tr><td>Matrix-vector: 39×</td><td>CV32E40X, 32-bit (AIDOT8)</td><td class="how">A simple C loop</td></tr>
+            <tr><td>Matrix-vector: 11× (vs best hand-tuned C)</td><td>CV32E40X, 32-bit (AIDOT8)</td><td class="how">Hand-unrolled C with pre-expanded weights and 4 running sums (-O3)</td></tr>
+            <tr><td>Matrix-vector: 39× (vs simple C)</td><td>CV32E40X, 32-bit (AIDOT8)</td><td class="how">A simple C loop</td></tr>
             <tr><td>Language model: 10× fewer cycles per word</td><td>CVA6, 64-bit</td><td class="how">The same program in plain C, without AIDOT</td></tr>
           </tbody>
         </table>
