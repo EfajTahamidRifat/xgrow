@@ -201,6 +201,7 @@
       <a class="opt" href="#how">How it works</a>
       <a class="opt" href="#results">Results</a>
       <a class="opt" href="#checker">Check your model</a>
+      <a class="opt" href="#versions">Versions</a>
       <a href="#evaluate">Evaluate</a>
     </nav>
   </header>
@@ -364,6 +365,24 @@
         <li><div class="ver">v2</div><div class="state">Planned</div><p>A configurable matrix engine with INT8, INT16 and mixed precision.</p></li>
         <li><div class="ver">v3</div><div class="state">Planned</div><p>A complete AI subsystem: control core, scheduler, dataflow controller and memory hierarchy.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="versions">
+    <div class="wrap">
+      <h2>Versions</h2>
+      <p class="intro">One family, in several sizes. Each version is added here when it is complete, with what it does and how it was checked.</p>
+      <table>
+        <thead><tr><th>Version</th><th>Status</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td>AIDOT16 v1.0</td><td class="v">Available</td><td class="how">Released 25 Dec 2026. 16 multiply-adds per instruction on a 64-bit RISC-V core (CVA6), C kit, test suite, formal proofs. Checked on a real FPGA: 6 billion results, 0 errors</td></tr>
+          <tr><td>AIDOT8 v1.0</td><td class="v">Available</td><td class="how">Released 25 Dec 2026. The 32-bit version for the CV32E40X core, no core changes. 11× faster than the best plain code (simulation)</td></tr>
+          <tr><td>TFLM kernels v1.0</td><td class="v">Available</td><td class="how">Released 26 Dec 2026. Standard TensorFlow Lite Micro int8 layers, bit-exact: fully-connected 7.5×, convolution 4.8×, depthwise 2.9× (simulation)</td></tr>
+          <tr><td>AIDOT16 v1.1</td><td class="v">In development</td><td class="how">Local memory, DMA and a streaming instruction that keeps the unit busy every cycle. Target: January 2027</td></tr>
+          <tr><td>AIDOT‑M v2</td><td class="v">In design</td><td class="how">A matrix engine: a grid of AIDOT units for phones, laptops and edge servers</td></tr>
+          <tr><td>AI subsystem v3</td><td class="v">Planned</td><td class="how">A complete AI block: control core, scheduler and memory system</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 

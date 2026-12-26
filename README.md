@@ -120,3 +120,15 @@ Every request is reviewed before it runs, so a reply can take a day or two. Only
 Email [efajtahamid@gmail.com](mailto:efajtahamid@gmail.com) &nbsp;|&nbsp; X [@et_rifat](https://x.com/et_rifat)
 
 <sub>© 2026 Dewan Efaj Tahamid Rifat. All rights reserved. The website and texts in this repository may be linked to and quoted with credit.</sub>
+
+
+## Versions
+
+| Version | Status | What it is |
+|---|---|---|
+| AIDOT16 v1.0 | Available (25 Dec 2026) | 16 multiply-adds per instruction on CVA6; FPGA-checked, 6 billion results, 0 errors |
+| AIDOT8 v1.0 | Available (25 Dec 2026) | 32-bit version for CV32E40X; 11× vs best plain code (simulation) |
+| TFLM kernels v1.0 | Available (26 Dec 2026) | int8 TFLM layers, bit-exact: FC 7.5×, conv 4.8×, depthwise 2.9× (simulation) |
+| AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; target January 2027 |
+| AIDOT‑M v2 | In design | matrix engine for phones, laptops, edge servers |
+| AI subsystem v3 | Planned | complete AI block |
