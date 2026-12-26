@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIDOT instruction specification (v1.0)</title>
+<meta name="description" content="Public instruction specification for AIDOT16 and AIDOT8: encodings, operand formats, arithmetic, interrupts and verification scope. No NDA needed.">
+<style>
+  :root { --ink: #101418; --muted: #4f5a63; --line: #d5dbe0; --bg: #ffffff; --code: #f3f5f7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 40px 20px 80px; }
+  a { color: inherit; }
+  .back { font-size: 15px; color: var(--muted); }
+  h1 { font-size: 34px; line-height: 1.15; margin: 18px 0 8px; }
+  h2 { font-size: 23px; margin: 44px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 18px; margin: 26px 0 6px; }
+  p.lead { font-size: 19px; color: var(--muted); margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 3px; }
+  pre { background: var(--code); padding: 14px 16px; overflow-x: auto; border-radius: 4px; line-height: 1.45; }
+  .table-wrap { overflow-x: auto; }
+  .note { color: var(--muted); font-size: 15px; }
+  footer { margin-top: 56px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="./">← Xgrow home</a>
+<h1>AIDOT instruction specification</h1>
+<p class="lead">Version 1.0, 26 December 2026. Public: what the instructions do, exactly. The RTL and the integration kit are licensed separately.</p>
+
+<h2>1. Products covered</h2>
+<p>Two separate products. Their numbers and instructions are never mixed.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>For cores</th><th>Instructions</th><th>Multiply-adds per instruction</th><th>Unit state</th></tr></thead>
+<tbody>
+<tr><td><strong>AIDOT16 v1.0</strong></td><td>RV64 (tested on CVA6)</td><td><code>aidot16</code>, <code>aidot8</code></td><td>16 (<code>aidot16</code>), 8 (<code>aidot8</code>)</td><td>None: results depend only on rs1, rs2</td></tr>
+<tr><td><strong>AIDOT8-32 v1.0</strong></td><td>RV32 (tested on CV32E40X)</td><td><code>aidot.la</code>, <code>aidot8.acc</code></td><td>8 (<code>aidot8.acc</code>)</td><td>8 activation slots of 64 bits</td></tr>
+</tbody></table></div>
+<p>Both attach through the CORE-V eXtension Interface (CV-X-IF). Both use the <em>custom-3</em> major opcode (<code>0x7B</code>), which the RISC-V specification reserves for custom extensions, so they never clash with standard extensions. Extension name: <code>Xgrow</code>.</p>
+
+<h2>2. Number formats</h2>
+<ul>
+<li><strong>Weights:</strong> signed 4-bit (two's complement, −8…7), packed 8 per 32 bits. Weight <em>i</em> sits in bits <code>[4i+3:4i]</code>.</li>
+<li><strong>Activations:</strong> signed 8-bit (two's complement, −128…127), packed 8 per 64 bits. Activation <em>i</em> sits in bits <code>[8i+7:8i]</code> (little-endian, so 8 bytes in memory are already one packed word).</li>
+<li><strong>Sums:</strong> exact 32-bit two's-complement integers. One dot product of 8 is at most 8 × 8 × 128 = 8,192 in size, so it never overflows. There is no rounding, saturation or clipping inside the unit.</li>
+<li><strong>Scales and zero points</strong> (per-tensor or per-channel) are handled in software, outside the instruction (see section 6).</li>
+</ul>
+
+<h2>3. AIDOT16 v1.0 (RV64)</h2>
+<p>R-type, opcode <code>0x7B</code>, <code>funct7 = 0000000</code>.</p>
+<pre>31      25 24   20 19   15 14  12 11    7 6       0
+| funct7  |  rs2  |  rs1  |funct3|  rd   | 1111011 |
+| 0000000 |       |       | 011  |       |  aidot16
+| 0000000 |       |       | 010  |       |  aidot8</pre>
+<h3>aidot16 rd, rs1, rs2</h3>
+<p>Two output rows share one activation vector:</p>
+<pre>dot8(w32, a64) = Σ_{i=0..7} sext4(w32[4i+3:4i]) × sext8(a64[8i+7:8i])     (exact, 32-bit)
+lo = dot8(rs1[31:0],  rs2)      // row 0
+hi = dot8(rs1[63:32], rs2)      // row 1
+rd = (hi × 2^32 + lo) mod 2^64</pre>
+<p>Several <code>aidot16</code> results can be added with ordinary 64-bit <code>add</code> instructions; the two row sums are recovered at the end with <code>row0 = sext32(t[31:0])</code>, <code>row1 = (t − row0) >> 32</code> (arithmetic). This holds while each row sum stays within 32 bits: always true for rows of up to 2,097,152 multiply-adds (worst case 8 × 128 per product).</p>
+<h3>aidot8 rd, rs1, rs2</h3>
+<pre>rd = sext64( dot8(rs1[31:0], rs2) )</pre>
+<h3>Interrupts and traps</h3>
+<p><code>aidot16</code> and <code>aidot8</code> keep no state between instructions, raise no exceptions and read no memory. An interrupt can be taken before or after any of them, and a killed instruction is simply re-executed: nothing needs to be saved on a context switch.</p>
+
+<h2>4. AIDOT8-32 v1.0 (RV32)</h2>
+<p>A 32-bit register holds only 4 activations, so the unit keeps 8 activation slots (<code>A[0]…A[7]</code>, 64 bits each). Load a slot once, then reuse it for every weight row. Opcode <code>0x7B</code>, <code>funct3 = 100</code>; the slot number <em>k</em> is in <code>funct7[2:0]</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Instruction</th><th>funct7</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>aidot.la k, rs1, rs2</code></td><td><code>1000kkk</code></td><td><code>A[k] = {rs2, rs1}</code> (8 INT8 activations, rs1 = bytes 0–3). No register is written.</td></tr>
+<tr><td><code>aidot8.acc rd, rs1, rs2</code></td><td><code>0000kkk</code></td><td><code>rd = (rs2 + dot8(rs1, A[k])) mod 2^32</code></td></tr>
+</tbody></table></div>
+<h3>Interrupts and traps</h3>
+<p>Neither instruction raises an exception or reads memory. The slots are extension state: they survive interrupts, and an interrupt handler that does not use AIDOT needs to do nothing. An operating system that switches between tasks that both use AIDOT must reload the slots, like any other extension state. Tested with random timer interrupts about every 61 cycles: 59,605 interrupts, results still exact.</p>
+
+<h2>5. Timing and pipeline behaviour</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>Result latency</th><th>Issue rate</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>AIDOT16 v1.0 on CVA6</td><td>5 cycles</td><td>The unit is pipelined and accepts a new instruction every cycle</td><td>The unit is formally proven to return, for every input, the exact result 5 clocks after the inputs arrive.</td></tr>
+<tr><td>AIDOT8-32 v1.0 on CV32E40X</td><td>Fixed, a few cycles (exact figure in the integration guide)</td><td>One instruction in flight (a limit of the stock core's interface)</td><td>Back-to-back use of a result is handled by the core's normal register dependency checks.</td></tr>
+</tbody></table></div>
+
+<h2>6. Software</h2>
+<ul>
+<li><strong>Compiler:</strong> no compiler patch is needed. The C header emits the instructions with the GNU assembler's standard <code>.insn</code> directive (GCC and Clang). Without the hardware, the same functions run as a bit-exact C model, so software can be developed on any machine first.</li>
+<li><strong>TensorFlow Lite Micro:</strong> int8 fully-connected, convolution and depthwise convolution kernels with outputs identical to the official reference kernels, per-channel scales, both TFLM rounding modes. Weights are stored once in a packed 4-bit-half form (the int8 weight is split into two 4-bit halves), which takes the same memory as the int8 weights.</li>
+</ul>
+
+<h2>7. Verification scope</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it covers</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Formal proof (SymbiYosys, k-induction)</td><td>AIDOT16 unit: for every possible input, at every cycle, the output equals the reference result of the inputs 5 clocks earlier</td><td>Proven</td></tr>
+<tr><td>Real FPGA (Artix-7, 100 MHz)</td><td>AIDOT16 unit against an independent reference circuit, random inputs</td><td>5,972,688,896 checks, 0 errors</td></tr>
+<tr><td>Random programs (riscv-dv)</td><td>AIDOT16 mixed into random RV64 programs with branches and back-to-back use, on CVA6 RTL; every result checked</td><td>734 / 734</td></tr>
+<tr><td>CPU regression</td><td>riscv-tests and architecture tests on CVA6 with the unit attached</td><td>123 / 123</td></tr>
+<tr><td>AIDOT8-32 on CV32E40X</td><td>20,064 instructions, all 8 slots, chained results; plus the interrupt stress run</td><td>0 errors</td></tr>
+</tbody></table></div>
+<p class="note">Not yet covered: silicon. Speed, area and power figures on the main page are labelled as simulation or estimate until measured on a chip.</p>
+
+<footer>Copyright 2026 Dewan Efaj Tahamid Rifat (Xgrow). This page may be shared freely. Questions: efajtahamid@gmail.com</footer>
+</main>
+</body>
+</html>
