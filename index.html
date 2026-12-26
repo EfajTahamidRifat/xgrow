@@ -293,6 +293,7 @@
           <tr><td>Real speech model</td><td class="v">90.9 %</td><td class="how">12-word keyword spotting, INT4 weights, 4,888 test clips; bit-exact with the reference. On CVA6 RTL the next version needs 1.33 M cycles per clip (about 13 ms at 100 MHz), 1.7× faster than v1.0</td></tr>
           <tr><td>The maths itself</td><td class="v">Proven</td><td class="how">Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors</td></tr>
           <tr><td>Size on a real 55 nm process</td><td class="v">0.011 mm²</td><td class="how">AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); unit logic only, scratchpad memory not included; synthesis estimate, before layout</td></tr>
+          <tr><td>Full layout, real 130 nm process</td><td class="v">250 MHz after routing</td><td class="how">AIDOT16 unit through the complete layout flow on SkyWater SKY130 (synthesis, placement, clock tree, routing, extraction, sign-off): 250 MHz met with margin at the typical corner, 0 design-rule and 0 antenna violations, 0.031 mm² of cells. OpenROAD. SKY130 is an older, slower process than 55 nm</td></tr>
           <tr><td>Speed and power at 55 nm</td><td class="v">350 MHz / 1 mW</td><td class="how">Worst-case corner (slow, 1.08 V, 125 °C) about 350 MHz, typical about 640 MHz; about 1 mW at 100 MHz while busy every cycle, about 0.6 pJ per multiply-add. OpenSTA, before layout (no wire delays)</td></tr>
         </tbody>
       </table>
@@ -338,6 +339,7 @@
       <h2>Latest progress</h2>
       <p class="fits">Works with your core today: AIDOT plugs in through the standard CORE‑V eXtension Interface, with no change to the CPU pipeline. It runs on the 64‑bit CVA6 and on the unmodified 32‑bit CV32E40X.</p>
       <ul class="log">
+        <li><time datetime="2026-12-26">26 Dec 2026</time><p>First full chip layout: the AIDOT16 unit routed on the SkyWater 130 nm process, 250 MHz after routing, 0 design-rule errors. Public instruction specification published.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>v1.1 runs standard TFLM layers: fully-connected 16.9× faster, convolution 6.0×, outputs identical (CVA6 simulation).</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>TFLM layers got faster: fully-connected now 7.5×, convolution 4.8× on CVA6, outputs still identical.</p></li>
         <li><time datetime="2026-12-26">26 Dec 2026</time><p>Depthwise convolution (the main layer of TFLM's speech example) now runs on AIDOT: identical outputs, 2.9× faster on CVA6.</p></li>
