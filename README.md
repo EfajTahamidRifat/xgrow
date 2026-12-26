@@ -125,6 +125,8 @@ Email [efajtahamid@gmail.com](mailto:efajtahamid@gmail.com) &nbsp;|&nbsp; X [@et
 
 ## Versions
 
+Each version is a separate product, licensed on its own. v1.0 is only an instruction (no driver, no DMA); later versions add memory and data movement for bigger chips.
+
 | Version | Status | What it is |
 |---|---|---|
 | AIDOT16 v1.0 | Available (25 Dec 2026) | 16 multiply-adds per instruction on CVA6; FPGA-checked, 6 billion results, 0 errors |
