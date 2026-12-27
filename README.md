@@ -102,6 +102,8 @@ To begin, email **[efajtahamid@gmail.com](mailto:efajtahamid@gmail.com?subject=A
 
 The open-source [AIDOT Model Checker](https://efajtahamidrifat.github.io/aidot-model-checker/) ([source](https://github.com/EfajTahamidRifat/aidot-model-checker)) reads a TensorFlow Lite model in your browser and shows which layers AIDOT speeds up, with a rough estimate. Nothing is uploaded.
 
+The open-source [AIDOT instruction helper](https://efajtahamidrifat.github.io/aidot-asm/) ([source](https://github.com/EfajTahamidRifat/aidot-asm)) turns AIDOT instructions into machine code and back in your browser, and adds GNU assembler macros and an objdump add-on for engineers writing AIDOT code.
+
 ## Benchmark your model on AIDOT16
 
 Want to know how fast your own model would run? [Open a benchmark request](../../issues/new?template=benchmark.yml),
