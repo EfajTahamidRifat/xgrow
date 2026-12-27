@@ -57,6 +57,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Next version, inside CVA6 | **5.3× faster** | INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation |
 | Matrix-matrix, inside CVA6 | **5.2× faster** | INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation |
 | Next version, formal check | **No failure** | Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof) |
+| v1.1 (in development), tested on a real FPGA | **2.56 million tests, 0 errors** | New v1.1 parts (data mover, local memory, streaming instruction) on an Artix-7 FPGA at 100 MHz, every result checked on-chip against an independent reference. Correctness only; v1.1 speed figures are from simulation. 27 Dec 2026 |
 | 32-bit cores, measured on a real FPGA | **11× faster** | Complete CV32E40X CPU with AIDOT8 on an Artix-7 FPGA at 16 MHz: INT4 matrix-vector 64×256 in 8,671 cycles vs 96,424 for the fastest plain code (int8 weights, unrolled) and 340,614 (39×) for simple C; 15 of 15 runs correct, same cycle counts as RTL simulation |
 
 <sub>None of these figures is measured on silicon yet.</sub>
