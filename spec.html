@@ -80,11 +80,26 @@ rd = (hi × 2^32 + lo) mod 2^64</pre>
 <h3>Interrupts and traps</h3>
 <p>Neither instruction raises an exception or reads memory. The slots are extension state: they survive interrupts, and an interrupt handler that does not use AIDOT needs to do nothing. An operating system that switches between tasks that both use AIDOT must reload the slots, like any other extension state. Tested with random timer interrupts about every 61 cycles: 59,605 interrupts, results still exact.</p>
 
+<h2>4b. AIDOT16 v1.1 draft (RV64, in development)</h2>
+<p>v1.1 is a separate product. It keeps the AIDOT16 v1.0 instruction unchanged and adds two local memories (scratchpads, 16&nbsp;KB each in the reference configuration), a 2-D copy engine and a streaming instruction. Same opcode (custom-3, 0x7B) and funct3 = 011; the new instructions use other funct7 values. <strong>Draft: encodings may change before release.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>funct7</th><th>Instruction</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>0</td><td><code>aidot16 rd, rs1, rs2</code></td><td>v1.0, unchanged</td></tr>
+<tr><td>1</td><td><code>aidotv rd, rs1, rs2</code></td><td>rd = the sum of AIDOT16 over rs2 consecutive word pairs of the two scratchpads, starting at the word addresses in rs1 (weights in the low half, activations in the high half). Same packed 64-bit result as adding aidot16 results.</td></tr>
+<tr><td>2</td><td><code>aidot.spw rs1, rs2</code></td><td>Write one 64-bit scratchpad word from a register.</td></tr>
+<tr><td>3</td><td><code>aidot.dma rs1, rs2</code></td><td>Copy a block from memory (address rs1) into a scratchpad: up to 4,095 rows of up to 4,095 words, one row stride apart, packed back to back.</td></tr>
+<tr><td>4</td><td><code>aidot.dmacfg rs1</code></td><td>Set the row stride (bytes) for the next copies.</td></tr>
+<tr><td>5</td><td><code>aidot.dmast rd</code></td><td>Copy status: busy, bus error.</td></tr>
+</tbody></table></div>
+<p><strong>Numerics:</strong> identical to v1.0; aidotv is exact (the 64-bit sum of the packed AIDOT16 results). <strong>Timing:</strong> aidotv streams one weight word and one activation word per cycle (16 multiply-adds per cycle) and finishes len + 7 cycles after issue. The copy engine reads memory directly, not the data cache, and can run while aidotv computes (double buffering). <strong>Verification so far:</strong> CVA6 regression 125/125 (simulation); the v1.1 block on an Artix-7 FPGA at 100&nbsp;MHz passed about 2.56 million random copy-and-compute tests with 0 errors (measured on hardware, 27 Dec 2026).</p>
+
 <h2>5. Timing and pipeline behaviour</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Product</th><th>Result latency</th><th>Issue rate</th><th>Notes</th></tr></thead>
 <tbody>
 <tr><td>AIDOT16 v1.0 on CVA6</td><td>5 cycles</td><td>The unit is pipelined and accepts a new instruction every cycle</td><td>The unit is formally proven to return, for every input, the exact result 5 clocks after the inputs arrive.</td></tr>
+<tr><td>AIDOT16 v1.1 aidotv (draft)</td><td>len + 7 cycles</td><td>One word pair per cycle (16 multiply-adds per cycle)</td><td>The copy engine can fill one half of a scratchpad while aidotv reads the other.</td></tr>
 <tr><td>AIDOT8-32 v1.0 on CV32E40X</td><td>Fixed, a few cycles (exact figure in the integration guide)</td><td>One instruction in flight (a limit of the stock core's interface)</td><td>Back-to-back use of a result is handled by the core's normal register dependency checks.</td></tr>
 </tbody></table></div>
 
