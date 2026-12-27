@@ -272,7 +272,7 @@
         <div class="n">10×</div>
         <div>
           <p>A tiny language model writes the same words on a 64‑bit RISC‑V core with AIDOT16, in at least ten times fewer cycles per word than the plain C version needs.</p>
-          <p class="fine">Cycle-accurate RTL simulation of the CVA6 core, stories15M model with 4‑bit weights. Every output token matched the plain C reference.</p>
+          <p class="fine">Cycle-accurate RTL simulation of the CVA6 core with AIDOT16 (about 17.5 million cycles per word), stories15M model with 4‑bit weights. The plain C version was counted on the Spike simulator: about 182 million instructions per word, so at least that many cycles. Every output token matched the plain C reference.</p>
         </div>
       </div>
     </div>
@@ -285,7 +285,7 @@
       <table>
         <thead><tr><th>Check</th><th>Result</th><th>How</th></tr></thead>
         <tbody>
-          <tr><td>Runs on a real FPGA</td><td class="v">6 billion / 0 errors</td><td class="how">The AIDOT16 unit on a Xilinx Artix-7 FPGA (Digilent Arty A7-35T) at 100 MHz, checked against an independent reference on new random inputs every cycle: 5,972,688,896 results in 60 seconds, 0 mismatches. Unit test design, not a finished chip; built with open-source tools</td></tr>
+          <tr><td>Runs on a real FPGA</td><td class="v">6 billion / 0 errors</td><td class="how">The AIDOT16 unit on an Artix-7 FPGA (Digilent Arty A7-35T) at 100 MHz, checked against an independent reference on new random inputs every cycle: 5,972,688,896 results in 60 seconds, 0 mismatches. Unit test design, not a finished chip; built with open-source tools</td></tr>
           <tr><td>v1.0, TensorFlow Lite Micro</td><td class="v">3.6× to 7.5×</td><td class="how">Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes, vs TFLM's own reference loops on CVA6 RTL: fully-connected (256 inputs, 64 outputs) 7.5×, convolution (8×8×16, 3×3, 16 outputs) 4.8×, depthwise convolution (the micro_speech layer) 3.6×</td></tr>
             <tr><td>v1.1 (in development), TFLM</td><td class="v">up to 16.9×</td><td class="how">The same standard int8 layers on v1.1 (local memory, DMA, streaming instruction), outputs identical to TFLM: fully-connected 256→64 16.9×, convolution 8×8×16, 3×3→16 11.0×, depthwise (micro_speech layer) 6.6× vs TFLM reference loops, CVA6 RTL simulation</td></tr>
           <tr><td>v1.1 (in development), tested on a real FPGA</td><td class="v">2.56 million tests, 0 errors</td><td class="how">The new v1.1 parts (data mover, local memory, streaming instruction) on an Artix-7 FPGA (Arty A7-35T) at 100 MHz, every result checked against an independent reference on the chip. Correctness test only; speed figures for v1.1 are from simulation. 27 Dec 2026.</td></tr>

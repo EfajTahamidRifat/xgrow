@@ -48,7 +48,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | RISC-V architecture tests | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | Random programs | **734 / 734** | riscv-dv random RV64 programs with AIDOT16 mixed in, run on CVA6 RTL; every AIDOT16 result checked against the exact model |
 | General CPU speed | **2.15 CoreMark/MHz** | Short CoreMark run on CVA6 RTL, checksums correct, not a certified score |
-| Runs on a real FPGA | **6 billion / 0 errors** | AIDOT16 unit on a Xilinx Artix-7 (Arty A7-35T) at 100 MHz vs an independent reference, random inputs every cycle: 5,972,688,896 results in 60 s, 0 mismatches. Unit test design, not a finished chip |
+| Runs on a real FPGA | **6 billion / 0 errors** | AIDOT16 unit on an Artix-7 (Arty A7-35T) at 100 MHz vs an independent reference, random inputs every cycle: 5,972,688,896 results in 60 s, 0 mismatches. Unit test design, not a finished chip |
 | TensorFlow Lite Micro | **3.6× to 7.5×** | Standard int8 layers, bit-exact with the official TFLM reference kernels, no model changes: fully-connected 7.5×, convolution 4.8×, depthwise 3.6× vs TFLM reference loops on CVA6 RTL |
 | TFLM on v1.1 | **up to 16.9×** | Same int8 layers on v1.1, identical outputs: fully-connected 16.9×, convolution 11.0×, depthwise 6.6× vs TFLM reference, CVA6 RTL simulation |
 | Standard INT8 models | **Supported** | INT8 × INT8 kernels on the same unit, exact against a plain reference |
