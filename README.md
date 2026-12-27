@@ -43,7 +43,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Does not break the CPU | **126 / 126** | riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL |
 | Size on a real 55 nm process | **0.011 mm²** | AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); unit logic only, scratchpad memory not included; synthesis estimate, before layout |
 | Full layout, SkyWater 130 nm | **250 MHz after routing** | AIDOT16 unit, complete OpenROAD flow, all at 130 nm: +0.21 ns slack (typical, 1.8 V), 0.031 mm² of cells, about 20 mW at 250 MHz (default activity), 0 design-rule and 0 antenna violations. A unit layout, not yet a chip |
-| v1.1 (in development), layout with real memory | **100 MHz after routing** | v1.1 block with two 4 KB local memories from SkyWater SRAM blocks: +1.14 ns slack (typical), 0 design-rule errors, 1.20 mm² incl. memory (95% of it). 2 × 16 KB: about 4.6 mm² (estimate). 27 Dec 2026 |
+| AIDOT Pro (v1.1), layout with real memory | **100 MHz after routing** | v1.1 block with two 4 KB local memories from SkyWater SRAM blocks: +1.14 ns slack (typical), 0 design-rule errors, 1.20 mm² incl. memory (95% of it). 2 × 16 KB: about 4.6 mm² (estimate). 27 Dec 2026 |
 | Estimate at 55 nm (before layout) | **350 MHz / 1 mW** | Worst-case corner about 350 MHz, typical about 640 MHz; about 1 mW at 100 MHz while busy, about 0.6 pJ per multiply-add. OpenSTA, before layout |
 | RISC-V architecture tests | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | Random programs | **734 / 734** | riscv-dv random RV64 programs with AIDOT16 mixed in, run on CVA6 RTL; every AIDOT16 result checked against the exact model |
@@ -58,7 +58,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Next version, inside CVA6 | **5.3× faster** | INT4 matrix-vector multiply vs v1.0, all data loading included, same results; CVA6 RTL simulation |
 | Matrix-matrix, inside CVA6 | **5.2× faster** | INT4 matrix-matrix multiply (an AI layer on 16 inputs at once) vs v1.0, same results; CVA6 RTL simulation |
 | Next version, formal check | **No failure** | Streaming engine checked against a reference model for every input sequence up to 22 cycles (bounded proof) |
-| v1.1 (in development), tested on a real FPGA | **2.56 million tests, 0 errors** | New v1.1 parts (data mover, local memory, streaming instruction) on an Artix-7 FPGA at 100 MHz, every result checked on-chip against an independent reference. Correctness only; v1.1 speed figures are from simulation. 27 Dec 2026 |
+| AIDOT Pro (v1.1), tested on a real FPGA | **2.56 million tests, 0 errors** | New v1.1 parts (data mover, local memory, streaming instruction) on an Artix-7 FPGA at 100 MHz, every result checked on-chip against an independent reference. Correctness only; v1.1 speed figures are from simulation. 27 Dec 2026 |
 | 32-bit cores, measured on a real FPGA | **11× faster** | Complete CV32E40X CPU with AIDOT8 on an Artix-7 FPGA at 16 MHz: INT4 matrix-vector 64×256 in 8,671 cycles vs 96,424 for the fastest plain code (int8 weights, unrolled) and 340,614 (39×) for simple C; 15 of 15 runs correct, same cycle counts as RTL simulation |
 | vs packed-SIMD (fair baseline) | **1.6× faster, half the weight memory** | Same 64×256 job: AIDOT8 8,671 cycles (real FPGA) vs hand-scheduled CORE-V SIMD (`cv.sdotsp.b`, int8 weights) on CV32E40P 13,524 cycles (RTL simulation). Best plain C is within 1% on both cores |
 
@@ -137,12 +137,14 @@ The public instruction specification (encodings, number formats, interrupts, ver
 
 Each version is a separate product, licensed on its own. v1.0 is only an instruction (no driver, no DMA); later versions add memory and data movement for bigger chips.
 
-| Version | Status | What it is |
+Four sizes, smallest to biggest: **AIDOT Nano**, **AIDOT Lite**, **AIDOT Pro**, **AIDOT Max**. Each is a separate product.
+
+| Product | Status | What it is |
 |---|---|---|
-| AIDOT16 v1.0 | Available (25 Dec 2026) | 16 multiply-adds per instruction on CVA6; FPGA-checked, 6 billion results, 0 errors |
-| AIDOT8 v1.0 | Available (25 Dec 2026) | 32-bit version for CV32E40X; 11× vs best plain code, measured on a real FPGA |
-| TFLM kernels v1.0 | Available (26 Dec 2026) | int8 TFLM layers, bit-exact: FC 7.5×, conv 4.8×, depthwise 3.6× (simulation) |
-| AIDOT16 v1.1 | In development | local memory, DMA, streaming instruction; TFLM FC 16.9×, conv 11.0×, depthwise 6.6× (simulation); target January 2027 |
-| AIDOT‑M v2 | In design | matrix engine for phones, laptops, edge servers |
+| AIDOT Nano (AIDOT8 v1.0.1, 32-bit) | Available (25 Dec 2026; v1.0.1 27 Dec) | 32-bit version for CV32E40X; 11× vs best plain code, measured on a real FPGA |
+| AIDOT Lite (AIDOT16 v1.0.1, 64-bit) | Available (25 Dec 2026; v1.0.1 27 Dec) | 16 multiply-adds per instruction on CVA6; FPGA-checked, 6 billion results, 0 errors |
+| TFLM kernels v1.0 (with Nano and Lite) | Available (26 Dec 2026) | int8 TFLM layers, bit-exact: FC 7.5×, conv 4.8×, depthwise 3.6× (simulation) |
+| AIDOT Pro (AIDOT16 v1.1, 64-bit) | Coming January 2027 | local memory, DMA, streaming instruction; TFLM FC 16.9×, conv 11.0×, depthwise 6.6× (simulation); target January 2027 |
+| AIDOT Max (AIDOT‑M v2) | In design | matrix engine for phones, laptops, edge servers |
 | AI subsystem v3 | Planned | complete AI block |
 | AIDOT v4 | Planned | complete AI chip design, ready for silicon; the last AIDOT (then a new family, new name) |
