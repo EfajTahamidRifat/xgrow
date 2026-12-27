@@ -40,7 +40,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Check | Result | How |
 | :--- | :--- | :--- |
 | The maths itself | **Proven** | Formal proofs of the unit, plus 200,000 random cases against a plain C model, 0 errors |
-| Does not break the CPU | **125 / 125** | riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL |
+| Does not break the CPU | **126 / 126** | riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL |
 | Size on a real 55 nm process | **0.011 mm²** | AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); unit logic only, scratchpad memory not included; synthesis estimate, before layout |
 | Full layout, SkyWater 130 nm | **250 MHz after routing** | AIDOT16 unit, complete OpenROAD flow, all at 130 nm: +0.21 ns slack (typical, 1.8 V), 0.031 mm² of cells, about 20 mW at 250 MHz (default activity), 0 design-rule and 0 antenna violations. A unit layout, not yet a chip |
 | v1.1 (in development), layout with real memory | **100 MHz after routing** | v1.1 block with two 4 KB local memories from SkyWater SRAM blocks: +1.14 ns slack (typical), 0 design-rule errors, 1.20 mm² incl. memory (95% of it). 2 × 16 KB: about 4.6 mm² (estimate). 27 Dec 2026 |
