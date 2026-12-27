@@ -43,6 +43,7 @@ It comes with RTL, a C kit, a test suite and an integration guide.
 | Does not break the CPU | **125 / 125** | riscv-tests, AIDOT tests, 50 random stress programs and the next-version tests on CVA6 RTL |
 | Size on a real 55 nm process | **0.011 mm²** | AIDOT16 unit mapped to the open ICsprout55 standard cells (typical corner); unit logic only, scratchpad memory not included; synthesis estimate, before layout |
 | Full layout, SkyWater 130 nm | **250 MHz after routing** | AIDOT16 unit, complete OpenROAD flow, all at 130 nm: +0.21 ns slack (typical, 1.8 V), 0.031 mm² of cells, about 20 mW at 250 MHz (default activity), 0 design-rule and 0 antenna violations. A unit layout, not yet a chip |
+| v1.1 (in development), layout with real memory | **100 MHz after routing** | v1.1 block with two 4 KB local memories from SkyWater SRAM blocks: +1.14 ns slack (typical), 0 design-rule errors, 1.20 mm² incl. memory (95% of it). 2 × 16 KB: about 4.6 mm² (estimate). 27 Dec 2026 |
 | Estimate at 55 nm (before layout) | **350 MHz / 1 mW** | Worst-case corner about 350 MHz, typical about 640 MHz; about 1 mW at 100 MHz while busy, about 0.6 pJ per multiply-add. OpenSTA, before layout |
 | RISC-V architecture tests | **64 / 64** | riscv-arch-test rv64i_m, signatures compared with the Spike reference |
 | Random programs | **734 / 734** | riscv-dv random RV64 programs with AIDOT16 mixed in, run on CVA6 RTL; every AIDOT16 result checked against the exact model |
